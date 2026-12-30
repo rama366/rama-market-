@@ -14,6 +14,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    env: { VITE_APP_TITLE: "Crafted Men" },
     include: ["server/**/*.test.ts", "server/**/*.spec.ts"],
   },
 });
