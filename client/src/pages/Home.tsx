@@ -188,7 +188,7 @@ export default function Home() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {categories.map(({ name, hint, icon: Icon, tone }) => (
-              <button key={name} onClick={() => setLocation(`/listings?category=${encodeURIComponent(name)}`)} className="group rounded-[1.4rem] border border-[#193d2b]/8 bg-[#fcfbf7] p-4 text-left transition duration-200 hover:-translate-y-1 hover:border-[#193d2b]/20 hover:shadow-[0_20px_35px_-28px_rgba(25,61,43,0.8)]">
+              <button key={name} onClick={() => setLocation(`/listings?category=${name.toLowerCase()}`)} className="group rounded-[1.4rem] border border-[#193d2b]/8 bg-[#fcfbf7] p-4 text-left transition duration-200 hover:-translate-y-1 hover:border-[#193d2b]/20 hover:shadow-[0_20px_35px_-28px_rgba(25,61,43,0.8)]">
                 <div className={`mb-9 grid size-11 place-items-center rounded-2xl ${tone} text-[#193d2b]`}><Icon className="size-5" /></div>
                 <div className="flex items-end justify-between gap-3"><div><h3 className="font-semibold text-[#193d2b]">{name}</h3><p className="mt-1 text-xs leading-4 text-[#5f7566]">{hint}</p></div><ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#193d2b]/50 transition group-hover:text-[#b85a3f]" /></div>
               </button>

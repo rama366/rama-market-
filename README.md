@@ -6,6 +6,7 @@ Crafted Men is a full-stack marketplace for discovering products and services, c
 
 - Public marketplace home page and universal listing search.
 - Categories for clothing, cars, homes, electronics, and services.
+- Interactive clothing rail with seller photos, image browsing, wishlist actions, and size/color preferences that sellers confirm through the existing enquiry flow.
 - Buyer and seller onboarding backed by Manus OAuth.
 - Seller profiles with editable business details, city, phone, bio, and geocoded coordinates.
 - Seller listing creation, editing, archiving, publishing, and multi-photo uploads.

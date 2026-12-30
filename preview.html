@@ -522,6 +522,424 @@
         gap: 13px;
       }
 
+      .wardrobe {
+        margin-top: 35px;
+        padding: 31px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background:
+          radial-gradient(ellipse 60% 55% at 50% 26%, #f7f5ef 0%, transparent 77%),
+          #eeece6;
+        scroll-margin-top: 94px;
+      }
+
+      .wardrobe-heading {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .wardrobe-kicker {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0;
+        color: var(--clay);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .wardrobe-heading h2 {
+        margin: 11px 0 0;
+        color: var(--forest);
+        font-size: clamp(28px, 4vw, 39px);
+        letter-spacing: -0.045em;
+        line-height: 1.12;
+      }
+
+      .wardrobe-description {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .preview-label {
+        display: inline-flex;
+        margin-top: 12px;
+        padding: 7px 10px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        color: var(--muted);
+        background: rgb(255 255 255 / 55%);
+        font-size: 10px;
+      }
+
+      .wardrobe-scene {
+        position: relative;
+        margin-top: 29px;
+        padding: 53px 4px 4px;
+      }
+
+      .wardrobe-rod {
+        position: absolute;
+        top: 17px;
+        right: 5px;
+        left: 5px;
+        height: 13px;
+        border-radius: 99px;
+        background:
+          repeating-linear-gradient(90deg, rgb(255 255 255 / 24%) 0 2px, transparent 2px 7px),
+          linear-gradient(#b4b4ae, #74746f 32%, #4b4c48 64%, #81817b);
+        box-shadow: 0 6px 7px -5px rgb(0 0 0 / 42%), inset 0 1px 1px rgb(255 255 255 / 65%);
+      }
+
+      .wardrobe-rod::before,
+      .wardrobe-rod::after {
+        position: absolute;
+        top: -10px;
+        width: 17px;
+        height: 33px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #62625d, #a1a19a 45%, #585954);
+        content: "";
+      }
+
+      .wardrobe-rod::before {
+        left: -2px;
+      }
+
+      .wardrobe-rod::after {
+        right: -2px;
+      }
+
+      .wardrobe-items {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .wardrobe-item {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        padding: 0 8px 13px;
+        border: 0;
+        border-radius: 18px;
+        color: var(--forest);
+        background: transparent;
+        transition: transform 170ms ease, background 170ms ease;
+      }
+
+      .wardrobe-item:hover {
+        transform: translateY(-4px);
+        background: rgb(255 255 255 / 60%);
+      }
+
+      .wardrobe-hanger {
+        width: 36px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        color: #666660;
+      }
+
+      .wardrobe-hanger svg {
+        width: 27px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.5;
+      }
+
+      .wardrobe-garment {
+        width: min(100%, 160px);
+        height: 195px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border: 5px solid rgb(255 255 255 / 60%);
+        border-radius: 8px 8px 22px 22px;
+        background: linear-gradient(145deg, #eee8dd, #ddd9cf);
+        box-shadow: 0 12px 21px -15px rgb(30 35 25 / 48%);
+        transition: transform 190ms ease;
+      }
+
+      .wardrobe-item:nth-child(4n + 2) .wardrobe-garment {
+        background: linear-gradient(145deg, #dce8e1, #c8d6cb);
+      }
+
+      .wardrobe-item:nth-child(4n + 3) .wardrobe-garment {
+        background: linear-gradient(145deg, #e8e4ef, #d6d0e0);
+      }
+
+      .wardrobe-item:nth-child(4n + 4) .wardrobe-garment {
+        background: linear-gradient(145deg, #f0e3db, #e3ccc0);
+      }
+
+      .wardrobe-item:hover .wardrobe-garment {
+        transform: perspective(600px) rotateY(-3deg) scale(1.02);
+      }
+
+      .wardrobe-garment svg {
+        width: 82%;
+        height: 86%;
+        filter: drop-shadow(0 12px 8px rgb(0 0 0 / 12%));
+      }
+
+      .wardrobe-name {
+        width: 100%;
+        margin-top: 12px;
+        overflow: hidden;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 16px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .wardrobe-price {
+        margin-top: 5px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .wardrobe-details-hint {
+        margin: 15px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .garment-dialog[hidden] {
+        display: none;
+      }
+
+      .garment-dialog {
+        position: fixed;
+        z-index: 20;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 22px;
+        overflow-y: auto;
+        background: rgb(19 29 23 / 60%);
+        backdrop-filter: blur(7px);
+      }
+
+      .garment-card {
+        position: relative;
+        width: min(100%, 930px);
+        min-height: min(620px, calc(100dvh - 44px));
+        display: grid;
+        grid-template-columns: minmax(290px, .9fr) minmax(0, 1.1fr);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        background: var(--paper);
+        box-shadow: 0 26px 75px rgb(0 0 0 / 28%);
+      }
+
+      .garment-info {
+        display: flex;
+        flex-direction: column;
+        padding: 35px;
+      }
+
+      .garment-close {
+        position: absolute;
+        z-index: 2;
+        top: 14px;
+        right: 14px;
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--forest);
+        background: var(--card);
+      }
+
+      .garment-count {
+        padding: 5px 42px 14px 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .12em;
+      }
+
+      .garment-info h2 {
+        margin: 23px 0 9px;
+        font-size: 36px;
+        letter-spacing: -.05em;
+      }
+
+      .garment-description {
+        margin: 0;
+        color: var(--forest-soft);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .garment-option {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .garment-option h3 {
+        margin: 0 0 10px;
+        font-size: 11px;
+      }
+
+      .garment-option small {
+        display: block;
+        margin: -6px 0 9px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .garment-sizes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .garment-size {
+        min-width: 38px;
+        min-height: 36px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--forest);
+        background: var(--card);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .garment-size.selected {
+        color: white;
+        background: var(--forest);
+      }
+
+      .garment-colors {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .garment-color {
+        width: 28px;
+        height: 28px;
+        padding: 3px;
+        border: 1px solid transparent;
+        border-radius: 50%;
+        background: transparent;
+      }
+
+      .garment-color.selected {
+        border-color: var(--forest);
+      }
+
+      .garment-color span {
+        width: 20px;
+        height: 20px;
+        display: block;
+        border: 1px solid rgb(25 61 43 / 17%);
+        border-radius: 50%;
+      }
+
+      .garment-confirmation {
+        margin: 0 0 12px;
+        color: #795443;
+        font-size: 10px;
+        line-height: 1.65;
+      }
+
+      .garment-add {
+        min-height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: auto;
+        padding: 0 15px;
+        border: 0;
+        border-radius: 99px;
+        color: white;
+        background: var(--forest);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .garment-add:disabled {
+        cursor: not-allowed;
+        background: #78917a;
+      }
+
+      .garment-image-stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 42px;
+        background: radial-gradient(ellipse 75% 65% at 50% 44%, #fbfaf6 0%, transparent 75%), #e9e7e1;
+      }
+
+      .garment-preview {
+        width: min(100%, 370px);
+        aspect-ratio: .8;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border: 8px solid rgb(255 255 255 / 65%);
+        border-radius: 9px 9px 28px 28px;
+        background: linear-gradient(145deg, #eee8dd, #ddd9cf);
+        box-shadow: 0 25px 48px -29px rgb(25 35 28 / 45%);
+      }
+
+      .garment-preview svg {
+        width: 84%;
+        height: 84%;
+        filter: drop-shadow(0 15px 11px rgb(0 0 0 / 16%));
+      }
+
+      .garment-views {
+        display: flex;
+        gap: 7px;
+        margin-top: 15px;
+      }
+
+      .garment-view {
+        padding: 9px 17px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        color: var(--forest-soft);
+        background: var(--card);
+        font-size: 11px;
+      }
+
+      .garment-view.selected {
+        border-color: var(--forest);
+        color: white;
+        background: var(--forest);
+      }
+
+      .garment-stage-note {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        text-align: center;
+      }
+
       .category {
         min-height: 174px;
         display: flex;
@@ -871,6 +1289,94 @@
           gap: 10px;
         }
 
+        .wardrobe {
+          margin-top: 25px;
+          padding: 23px 15px;
+          border-radius: 23px;
+        }
+
+        .wardrobe-scene {
+          margin: 20px -9px 0;
+          padding: 48px 8px 8px;
+          overflow-x: auto;
+          overscroll-behavior-x: contain;
+          scrollbar-width: thin;
+        }
+
+        .wardrobe-rod {
+          position: sticky;
+          left: 0;
+          min-width: 100%;
+          margin-bottom: 0;
+        }
+
+        .wardrobe-items {
+          width: max-content;
+          min-width: 100%;
+          grid-auto-columns: 122px;
+          grid-auto-flow: column;
+          grid-template-columns: none;
+          justify-content: start;
+          gap: 8px;
+        }
+
+        .wardrobe-item {
+          width: 120px;
+          padding-inline: 4px;
+        }
+
+        .wardrobe-garment {
+          width: 108px;
+          height: 145px;
+        }
+
+        .wardrobe-name {
+          font-size: 14px;
+        }
+
+        .garment-dialog {
+          display: block;
+          padding: 10px;
+        }
+
+        .garment-card {
+          display: flex;
+          flex-direction: column-reverse;
+          min-height: 0;
+          border-radius: 22px;
+        }
+
+        .garment-image-stage {
+          padding: 15px 18px 10px;
+          border-radius: 22px 22px 0 0;
+        }
+
+        .garment-preview {
+          width: min(100%, 210px);
+          max-height: 28dvh;
+          aspect-ratio: .88;
+          border-width: 6px;
+        }
+
+        .garment-views {
+          margin-top: 10px;
+        }
+
+        .garment-info {
+          max-height: 63dvh;
+          overflow-y: auto;
+          padding: 19px 21px 17px;
+        }
+
+        .garment-info h2 {
+          margin-top: 15px;
+          font-size: 30px;
+        }
+
+        .garment-option {
+          padding: 10px 0;
+        }
+
         .category {
           min-height: 153px;
           padding: 14px;
@@ -1100,6 +1606,45 @@
         </div>
       </section>
 
+      <section class="wardrobe" id="wardrobe" aria-labelledby="wardrobe-title">
+        <div class="wardrobe-heading">
+          <p class="wardrobe-kicker">A more personal way to browse</p>
+          <h2 id="wardrobe-title">Choose a piece that feels like you.</h2>
+          <p class="wardrobe-description">Explore the wardrobe rail, flip each piece around, and choose your preferred fit and color.</p>
+          <span class="preview-label">Preview pieces · Size and color confirmed by the seller</span>
+        </div>
+        <div class="wardrobe-scene">
+          <div class="wardrobe-rod" aria-hidden="true"></div>
+          <div class="wardrobe-items" id="wardrobe-items" aria-label="Clothing pieces">
+            <button class="wardrobe-item" data-item="0" aria-label="View relaxed linen shirt">
+              <span class="wardrobe-hanger" aria-hidden="true"><svg viewBox="0 0 32 25"><path d="M16 5.5a2.5 2.5 0 1 0-2.5-2.5M16 5.5v3l12 9a1.8 1.8 0 0 1-1.1 3.2H5.1A1.8 1.8 0 0 1 4 17.5l12-9"></path></svg></span>
+              <span class="wardrobe-garment" data-art="0"></span>
+              <span class="wardrobe-name">Relaxed linen shirt</span>
+              <span class="wardrobe-price">Preview piece</span>
+            </button>
+            <button class="wardrobe-item" data-item="1" aria-label="View everyday cotton tee">
+              <span class="wardrobe-hanger" aria-hidden="true"><svg viewBox="0 0 32 25"><path d="M16 5.5a2.5 2.5 0 1 0-2.5-2.5M16 5.5v3l12 9a1.8 1.8 0 0 1-1.1 3.2H5.1A1.8 1.8 0 0 1 4 17.5l12-9"></path></svg></span>
+              <span class="wardrobe-garment" data-art="1"></span>
+              <span class="wardrobe-name">Everyday cotton tee</span>
+              <span class="wardrobe-price">Preview piece</span>
+            </button>
+            <button class="wardrobe-item" data-item="2" aria-label="View classic overshirt">
+              <span class="wardrobe-hanger" aria-hidden="true"><svg viewBox="0 0 32 25"><path d="M16 5.5a2.5 2.5 0 1 0-2.5-2.5M16 5.5v3l12 9a1.8 1.8 0 0 1-1.1 3.2H5.1A1.8 1.8 0 0 1 4 17.5l12-9"></path></svg></span>
+              <span class="wardrobe-garment" data-art="2"></span>
+              <span class="wardrobe-name">Classic overshirt</span>
+              <span class="wardrobe-price">Preview piece</span>
+            </button>
+            <button class="wardrobe-item" data-item="3" aria-label="View weekend crewneck">
+              <span class="wardrobe-hanger" aria-hidden="true"><svg viewBox="0 0 32 25"><path d="M16 5.5a2.5 2.5 0 1 0-2.5-2.5M16 5.5v3l12 9a1.8 1.8 0 0 1-1.1 3.2H5.1A1.8 1.8 0 0 1 4 17.5l12-9"></path></svg></span>
+              <span class="wardrobe-garment" data-art="3"></span>
+              <span class="wardrobe-name">Weekend crewneck</span>
+              <span class="wardrobe-price">Preview piece</span>
+            </button>
+          </div>
+        </div>
+        <p class="wardrobe-details-hint">Choose a piece to view the front and back, then select your fit and color.</p>
+      </section>
+
       <section class="seller" id="sellers">
         <div class="seller-copy">
           <span class="seller-symbol icon"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6Zm2 0v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path></svg></span>
@@ -1137,6 +1682,39 @@
       </div>
     </footer>
 
+    <div class="garment-dialog" id="garment-dialog" hidden>
+      <section class="garment-card" role="dialog" aria-modal="true" aria-labelledby="garment-title" aria-describedby="garment-confirmation">
+        <button class="garment-close" id="garment-close" type="button" aria-label="Close clothing details">×</button>
+        <div class="garment-info">
+          <p class="garment-count" id="garment-count"></p>
+          <h2 id="garment-title"></h2>
+          <p class="garment-description" id="garment-description"></p>
+          <div class="garment-option">
+            <h3>Choose your preferred size</h3>
+            <small>Seller confirms availability</small>
+            <div class="garment-sizes" id="garment-sizes" role="group" aria-label="Preferred size"></div>
+          </div>
+          <div class="garment-option">
+            <h3>Choose a color preference</h3>
+            <small>Seller confirms available colors</small>
+            <div class="garment-colors" id="garment-colors" role="group" aria-label="Preferred color"></div>
+          </div>
+          <p class="garment-confirmation" id="garment-confirmation">Your selections are preferences, not a stock reservation. The seller confirms actual sizes and colors when you enquire.</p>
+          <button class="garment-add" id="garment-add" type="button" disabled>
+            <span>Choose a size and color</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="garment-image-stage">
+          <div class="garment-preview" id="garment-preview" role="img" aria-label="Front view of preview garment"></div>
+          <div class="garment-views" role="group" aria-label="Garment view">
+            <button class="garment-view selected" data-view="front" type="button" aria-pressed="true">Front</button>
+            <button class="garment-view" data-view="back" type="button" aria-pressed="false">Back</button>
+          </div>
+          <p class="garment-stage-note">Illustrative preview garment · views toggle for this demo</p>
+        </div>
+      </section>
+    </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -1150,6 +1728,169 @@
         toastTimer = setTimeout(() => toast.classList.remove("visible"), 2800);
       }
 
+      const previewPieces = [
+        { name: "Relaxed linen shirt", description: "A light, easy-fitting shirt for everyday wear. Select your preferred size and shade; the seller confirms what is available.", color: "#8b9278", trim: "#e5d9c5", style: "shirt" },
+        { name: "Everyday cotton tee", description: "A soft everyday tee with a relaxed, versatile shape. Your color and size choices are preferences for the seller to confirm.", color: "#344b40", trim: "#c7d0a6", style: "tee" },
+        { name: "Classic overshirt", description: "A practical layer with a classic collar and button-front details. Contact the seller to check which options are currently available.", color: "#667b83", trim: "#dfd3c1", style: "overshirt" },
+        { name: "Weekend crewneck", description: "A comfortable crewneck-inspired layer to bring into your weekend wardrobe. The illustration is a design preview, not a seller listing.", color: "#ad7158", trim: "#f1e6d8", style: "crewneck" },
+      ];
+      const previewColors = [
+        { name: "Black", value: "#282724" },
+        { name: "Cream", value: "#e9e1d2" },
+        { name: "Olive", value: "#66724f" },
+        { name: "Blue", value: "#617f9c" },
+        { name: "Rust", value: "#b85a3f" },
+      ];
+      const previewSizes = ["XS", "S", "M", "L", "XL", "XXL"];
+      const garmentDialog = document.querySelector("#garment-dialog");
+      const garmentClose = document.querySelector("#garment-close");
+      const garmentPreview = document.querySelector("#garment-preview");
+      const garmentAdd = document.querySelector("#garment-add");
+      let activePreviewIndex = null;
+      let preferredSize = "";
+      let preferredColor = "";
+      let previousOpener = null;
+
+      function garmentArtwork(piece, view) {
+        const shirtPath = piece.style === "tee"
+          ? "M42 37 24 45 5 69l24 15 13-16v98h76V68l13 16 24-15-19-24-18-8c-6 10-15 15-28 15S51 47 42 37Z"
+          : piece.style === "crewneck"
+            ? "M45 38 25 44 5 69l24 15 12-14v97h78V70l12 14 24-15-20-25-19-6c-5 12-14 18-27 18S50 50 45 38Z"
+            : "M43 37 24 44 5 69l24 15 13-16v98h78V68l13 16 24-15-19-25-18-7c-6 11-14 16-24 18v-9h-8v9c-10-2-18-7-24-18Z";
+        const collar = piece.style === "shirt" || piece.style === "overshirt"
+          ? `<path d="m53 41 18 16-12 17-17-31zm37 0L72 57l12 17 17-31z" fill="${piece.trim}" stroke="#24372d" stroke-opacity=".3" stroke-width="1.6"/><path d="M70 57v103m4-103v103" stroke="${piece.trim}" stroke-width="2"/>`
+          : `<path d="M57 40c2 11 8 17 15 17s13-6 15-17" fill="none" stroke="${piece.trim}" stroke-width="5"/><path d="M57 39c2 12 8 19 15 19s13-7 15-19" fill="none" stroke="#24372d" stroke-opacity=".32" stroke-width="1.2"/>`;
+        const frontDetails = piece.style === "overshirt"
+          ? `<path d="M43 88h20v23H43zM91 88h20v23H91z" fill="none" stroke="${piece.trim}" stroke-width="2"/><path d="M50 92v14m48-14v14" stroke="#172b23" stroke-opacity=".32"/>`
+          : piece.style === "shirt"
+            ? `<path d="M88 88h19v23H88zM94 94h7" fill="none" stroke="${piece.trim}" stroke-width="2"/>`
+            : `<path d="M85 89h16v19H85z" fill="none" stroke="${piece.trim}" stroke-width="2"/>`;
+        const backDetails = `<path d="M34 65c17 8 37 12 56 12s39-4 56-12" fill="none" stroke="${piece.trim}" stroke-opacity=".72" stroke-width="2"/>${piece.style === "overshirt" ? `<path d="M48 81h56" fill="none" stroke="${piece.trim}" stroke-opacity=".75" stroke-width="1.5"/>` : ""}`;
+        return `<svg viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fabric-${activePreviewIndex}-${view}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${piece.color}"/><stop offset=".53" stop-color="${piece.color}"/><stop offset="1" stop-color="#19271f" stop-opacity=".2"/></linearGradient></defs><path d="${shirtPath}" fill="url(#fabric-${activePreviewIndex}-${view})" stroke="#24372d" stroke-opacity=".32" stroke-width="2.2" stroke-linejoin="round"/><path d="M47 75v74m65-75v75M42 154h80" fill="none" stroke="${piece.trim}" stroke-opacity=".38" stroke-width="1.5"/>${view === "front" ? `${collar}${piece.style === "shirt" || piece.style === "overshirt" ? Array.from({ length: 6 }, (_, index) => `<circle cx="72" cy="${76 + index * 13}" r="1.55" fill="${piece.trim}"/>`).join("") : ""}${frontDetails}` : backDetails}</svg>`;
+      }
+
+      function openGarment(index, opener) {
+        activePreviewIndex = index;
+        preferredSize = "";
+        preferredColor = "";
+        previousOpener = opener;
+        const piece = previewPieces[index];
+        document.querySelector("#garment-count").textContent = `NO. ${String(index + 1).padStart(2, "0")} / ${String(previewPieces.length).padStart(2, "0")}  ·  PREVIEW PIECE`;
+        document.querySelector("#garment-title").textContent = piece.name;
+        document.querySelector("#garment-description").textContent = piece.description;
+        garmentPreview.innerHTML = garmentArtwork(piece, "front");
+        garmentPreview.setAttribute("aria-label", `Illustration of the front of ${piece.name}`);
+        document.querySelectorAll(".garment-view").forEach((button) => {
+          const selected = button.dataset.view === "front";
+          button.classList.toggle("selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        document.querySelector("#garment-sizes").replaceChildren(...previewSizes.map((size) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "garment-size";
+          button.textContent = size;
+          button.setAttribute("aria-pressed", "false");
+          button.addEventListener("click", () => {
+            preferredSize = size;
+            document.querySelectorAll(".garment-size").forEach((option) => {
+              const selected = option === button;
+              option.classList.toggle("selected", selected);
+              option.setAttribute("aria-pressed", String(selected));
+            });
+            updateGarmentButton();
+          });
+          return button;
+        }));
+        document.querySelector("#garment-colors").replaceChildren(...previewColors.map((color) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "garment-color";
+          button.setAttribute("aria-label", color.name);
+          button.setAttribute("aria-pressed", "false");
+          button.title = color.name;
+          const swatch = document.createElement("span");
+          swatch.style.backgroundColor = color.value;
+          button.append(swatch);
+          button.addEventListener("click", () => {
+            preferredColor = color.name;
+            document.querySelectorAll(".garment-color").forEach((option) => {
+              const selected = option === button;
+              option.classList.toggle("selected", selected);
+              option.setAttribute("aria-pressed", String(selected));
+            });
+            updateGarmentButton();
+          });
+          return button;
+        }));
+        updateGarmentButton();
+        garmentDialog.hidden = false;
+        document.body.style.overflow = "hidden";
+        garmentClose.focus();
+      }
+
+      function updateGarmentButton() {
+        garmentAdd.disabled = !(preferredSize && preferredColor);
+        garmentAdd.querySelector("span").textContent = preferredSize && preferredColor
+          ? "Ask seller about this piece"
+          : "Choose a size and color";
+      }
+
+      function closeGarment() {
+        garmentDialog.hidden = true;
+        document.body.style.overflow = "";
+        if (previousOpener) previousOpener.focus();
+      }
+
+      document.querySelectorAll(".wardrobe-item").forEach((button) => {
+        button.addEventListener("click", () => openGarment(Number(button.dataset.item), button));
+      });
+
+      document.querySelectorAll(".wardrobe-garment").forEach((element) => {
+        const piece = previewPieces[Number(element.dataset.art)];
+        element.innerHTML = garmentArtwork(piece, "front");
+      });
+
+      garmentClose.addEventListener("click", closeGarment);
+      garmentDialog.addEventListener("click", (event) => {
+        if (event.target === garmentDialog) closeGarment();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (garmentDialog.hidden) return;
+        if (event.key === "Escape") closeGarment();
+        if (event.key === "Tab") {
+          const focusable = garmentDialog.querySelectorAll("button:not(:disabled)");
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+      document.querySelectorAll(".garment-view").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (activePreviewIndex === null) return;
+          const view = button.dataset.view;
+          const piece = previewPieces[activePreviewIndex];
+          garmentPreview.innerHTML = garmentArtwork(piece, view);
+          garmentPreview.setAttribute("aria-label", `Illustration of the ${view} of ${piece.name}`);
+          document.querySelectorAll(".garment-view").forEach((option) => {
+            const selected = option === button;
+            option.classList.toggle("selected", selected);
+            option.setAttribute("aria-pressed", String(selected));
+          });
+        });
+      });
+      garmentAdd.addEventListener("click", () => {
+        if (garmentAdd.disabled) return;
+        closeGarment();
+        showToast(`Preview only: the seller would confirm size ${preferredSize} and ${preferredColor} color.`);
+      });
+
       document.querySelector("#search-form").addEventListener("submit", (event) => {
         event.preventDefault();
         const query = document.querySelector("#search-input").value.trim();
@@ -1157,7 +1898,14 @@
       });
 
       document.querySelectorAll(".category, .find-card").forEach((button) => {
-        button.addEventListener("click", () => showToast(`${button.dataset.category} listings are available in the full marketplace.`));
+        button.addEventListener("click", () => {
+          if (button.dataset.category === "Clothing") {
+            document.querySelector("#wardrobe").scrollIntoView({ behavior: "smooth", block: "start" });
+            showToast("Browse the clothing rail below.");
+            return;
+          }
+          showToast(`${button.dataset.category} listings are available in the full marketplace.`);
+        });
       });
 
       document.querySelectorAll(".chip").forEach((button) => {
