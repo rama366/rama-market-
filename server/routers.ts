@@ -9,7 +9,7 @@ import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import * as db from "./db";
 import { storageGetSignedUrl, storagePut } from "./storage";
 
-const categorySchema = z.enum(["clothing", "cars", "homes", "electronics", "services"]);
+const categorySchema = z.enum(["clothing", "cars", "homes", "electronics", "services", "perfumes"]);
 const profileInput = z.object({
   accountType: z.enum(["buyer", "seller"]),
   displayName: z.string().trim().min(2).max(120),
@@ -158,7 +158,7 @@ export const appRouter = router({
           messages: [
             { role: "system", content: "You help a seller draft a marketplace listing from one product photo. Return only the requested JSON shape. Never invent a brand, price, location, condition, measurements, or availability. If a field is not visible or inferable, use null for price/location and use careful generic language in the description. The seller will review every suggestion before saving." },
             { role: "user", content: [
-              { type: "text", text: "Suggest a concise title, a useful 20-to-5000 character description, one category from clothing, cars, homes, electronics, or services, an optional price in cents, and an optional location." },
+              { type: "text", text: "Suggest a concise title, a useful 20-to-5000 character description, one category from clothing, cars, homes, electronics, services, or perfumes, an optional price in cents, and an optional location." },
               { type: "image_url", image_url: { url: signedUrl, detail: "auto" } },
             ] },
           ],
@@ -173,7 +173,7 @@ export const appRouter = router({
                 properties: {
                   title: { type: "string" },
                   description: { type: "string" },
-                  category: { type: "string", enum: ["clothing", "cars", "homes", "electronics", "services"] },
+                  category: { type: "string", enum: ["clothing", "cars", "homes", "electronics", "services", "perfumes"] },
                   priceCents: { anyOf: [{ type: "integer" }, { type: "null" }] },
                   location: { anyOf: [{ type: "string" }, { type: "null" }] },
                 },

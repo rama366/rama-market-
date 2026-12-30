@@ -12,14 +12,14 @@
     <style>
       :root {
         color-scheme: light;
-        --forest: #193d2b;
-        --forest-soft: #31513f;
-        --sage: #e9eddf;
-        --paper: #f7f6f1;
-        --card: #fcfbf7;
-        --clay: #b85a3f;
-        --muted: #687d6d;
-        --line: rgb(25 61 43 / 11%);
+        --forest: #392d23;
+        --forest-soft: #594733;
+        --sage: #eee7da;
+        --paper: #f7f4ec;
+        --card: #fcfaf5;
+        --clay: #9d5945;
+        --muted: #766b5d;
+        --line: rgb(57 45 35 / 12%);
         font-family:
           "Aptos", "Segoe UI", "Helvetica Neue", sans-serif;
         background: var(--paper);
@@ -37,6 +37,39 @@
       body {
         margin: 0;
         min-width: 320px;
+        background: var(--paper);
+      }
+
+      .hero {
+        animation: classic-preview-rise .85s cubic-bezier(.2,.7,.2,1) both;
+      }
+
+      .announcement {
+        background: linear-gradient(105deg, #32251d, #493223 54%, #32251d);
+        letter-spacing: .17em;
+      }
+
+      .hero {
+        background:
+          radial-gradient(ellipse at 98% 0%, rgb(187 154 100 / 18%), transparent 43%),
+          linear-gradient(135deg, #eeecdf, #f0eee5 48%, #e6e1d2);
+        box-shadow: inset 0 1px rgb(255 255 255 / 80%), 0 18px 45px -38px rgb(61 48 31 / 47%);
+      }
+
+      body.preview-motion-ready main > [data-reveal]:not(.preview-visible) {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      main > [data-reveal] {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);
+      }
+
+      @keyframes classic-preview-rise {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
       }
 
       button,
@@ -518,7 +551,7 @@
 
       .categories {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 13px;
       }
 
@@ -716,6 +749,340 @@
         color: var(--muted);
         font-size: 11px;
         text-align: center;
+      }
+
+      .perfume {
+        overflow: hidden;
+        margin-top: 36px;
+        border: 1px solid rgb(75 46 34 / 12%);
+        border-radius: 28px;
+        color: #36271f;
+        background: #f7f2e9;
+        box-shadow: 0 24px 65px -48px rgb(56 33 23 / 38%);
+      }
+
+      .perfume-scene {
+        position: relative;
+        min-height: clamp(390px, 48vw, 610px);
+        overflow: hidden;
+        isolation: isolate;
+        color: #f8eadb;
+        background:
+          radial-gradient(ellipse at 50% 43%, rgb(206 87 57 / 64%), transparent 31%),
+          radial-gradient(ellipse at 20% 32%, #b4402c, transparent 44%),
+          radial-gradient(ellipse at 88% 14%, #5b1715, transparent 47%),
+          linear-gradient(117deg, #791f19, #4b100e 55%, #310d0d);
+      }
+
+      .perfume-scene::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        opacity: .14;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+        content: "";
+        pointer-events: none;
+      }
+
+      .perfume-scene::after {
+        position: absolute;
+        z-index: -1;
+        inset: auto 0 0;
+        height: 23%;
+        background: linear-gradient(180deg, transparent, rgb(25 7 6 / 43%));
+        content: "";
+      }
+
+      .perfume-scene-top {
+        position: absolute;
+        z-index: 3;
+        top: clamp(22px, 4vw, 44px);
+        right: clamp(22px, 5vw, 64px);
+        left: clamp(22px, 5vw, 64px);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        color: rgb(250 235 218 / 78%);
+        font-size: 9px;
+        font-weight: 650;
+        letter-spacing: .19em;
+      }
+
+      .perfume-scene-top i {
+        padding-inline: 5px;
+        color: #d4aa79;
+        font-style: normal;
+      }
+
+      .perfume-wordmark {
+        position: absolute;
+        z-index: -1;
+        top: 36%;
+        left: 50%;
+        width: max-content;
+        margin: 0;
+        color: #f8e9d9;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(130px, 28vw, 370px);
+        letter-spacing: -.09em;
+        line-height: .72;
+        opacity: .9;
+        transform: translate(-50%, -50%);
+      }
+
+      .perfume-spotlight {
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        width: min(60vw, 690px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(246 196 135 / 21%), rgb(213 116 83 / 7%) 48%, transparent 69%);
+        filter: blur(8px);
+        transform: translateX(-50%);
+      }
+
+      .perfume-product {
+        position: absolute;
+        z-index: 2;
+        bottom: 8%;
+        left: 50%;
+        display: grid;
+        width: clamp(178px, 23vw, 290px);
+        height: 79%;
+        place-items: end center;
+        transform: translateX(-50%);
+        animation: perfume-arrive 1.25s cubic-bezier(.2,.75,.2,1) both;
+      }
+
+      .perfume-bottle-art {
+        position: relative;
+        z-index: 2;
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 26px 22px rgb(22 6 4 / 54%));
+        animation: perfume-drift 7s ease-in-out 1.4s infinite;
+      }
+
+      .perfume-stone {
+        position: absolute;
+        z-index: 1;
+        bottom: 5%;
+        left: 50%;
+        width: clamp(210px, 29vw, 355px);
+        height: clamp(34px, 5.5vw, 68px);
+        border: 1px solid rgb(235 198 153 / 29%);
+        border-radius: 50% 50% 14px 14px / 75% 75% 14px 14px;
+        background:
+          linear-gradient(173deg, rgb(250 226 192 / 44%), transparent 24%),
+          repeating-linear-gradient(169deg, transparent 0 9px, rgb(70 36 26 / 18%) 10px 11px),
+          linear-gradient(105deg, #55352c, #9a684d 34%, #6e4838 64%, #352521);
+        box-shadow: 0 15px 35px rgb(20 6 5 / 43%), inset 0 2px 6px rgb(255 236 212 / 24%);
+        transform: translateX(-50%);
+      }
+
+      .perfume-velvet {
+        position: absolute;
+        z-index: 0;
+        right: -5%;
+        bottom: -17%;
+        left: -5%;
+        height: 35%;
+        background:
+          radial-gradient(ellipse at 17% 2%, rgb(230 106 78 / 68%), transparent 5%),
+          radial-gradient(ellipse at 62% 8%, rgb(231 132 97 / 45%), transparent 3%),
+          radial-gradient(ellipse at 84% 22%, rgb(28 5 5 / 58%), transparent 35%),
+          repeating-linear-gradient(173deg, transparent 0 26px, rgb(237 151 112 / 13%) 29px, transparent 37px 58px),
+          linear-gradient(177deg, #852d25, #531916 42%, #270d0c);
+        border-radius: 50% 50% 0 0 / 13% 12% 0 0;
+        box-shadow: inset 0 13px 22px rgb(255 190 151 / 13%);
+        transform: rotate(-2deg);
+      }
+
+      .perfume-scene-caption,
+      .perfume-scene-index {
+        position: absolute;
+        z-index: 3;
+        bottom: 20px;
+        margin: 0;
+        color: rgb(250 235 218 / 73%);
+        font-size: 9px;
+      }
+
+      .perfume-scene-caption {
+        left: clamp(22px, 5vw, 64px);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 12px;
+        font-style: italic;
+      }
+
+      .perfume-scene-index {
+        right: clamp(22px, 5vw, 64px);
+        letter-spacing: .18em;
+      }
+
+      .perfume-story {
+        display: grid;
+        grid-template-columns: 1fr minmax(300px, .85fr);
+        align-items: center;
+        gap: 40px;
+        padding: clamp(32px, 5vw, 64px);
+        background:
+          radial-gradient(ellipse at 82% 10%, rgb(191 161 110 / 12%), transparent 39%),
+          #f6f0e5;
+      }
+
+      .perfume-kicker {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        color: #8f6b40;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+      }
+
+      .perfume-story h2 {
+        max-width: 560px;
+        margin: 15px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(38px, 5vw, 64px);
+        font-weight: 500;
+        letter-spacing: -.055em;
+        line-height: 1.04;
+      }
+
+      .perfume-intro {
+        max-width: 480px;
+        margin: 16px 0 0;
+        color: #726052;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .perfume-link {
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 23px;
+        padding: 0 19px;
+        border: 1px solid #4b100e;
+        border-radius: 999px;
+        color: #f8efe1;
+        background: #4b100e;
+        font-size: 12px;
+        font-weight: 650;
+        transition: background .25s, transform .25s, box-shadow .25s;
+      }
+
+      .perfume-link:hover {
+        background: #69231d;
+        box-shadow: 0 9px 25px -14px rgb(75 16 14 / 80%);
+        transform: translateY(-2px);
+      }
+
+      .perfume-notes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid rgb(90 65 44 / 21%);
+        border-bottom: 1px solid rgb(90 65 44 / 21%);
+      }
+
+      .perfume-notes > div {
+        min-width: 0;
+        padding: 15px 12px 17px 0;
+      }
+
+      .perfume-notes > div + div {
+        padding-left: 13px;
+        border-left: 1px solid rgb(90 65 44 / 18%);
+      }
+
+      .perfume-notes span {
+        color: #a58a64;
+        font-size: 9px;
+        letter-spacing: .14em;
+      }
+
+      .perfume-notes p {
+        margin: 12px 0 5px;
+        color: #8d7863;
+        font-size: 10px;
+      }
+
+      .perfume-notes strong {
+        display: block;
+        color: #47352a;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(13px, 1.25vw, 17px);
+        font-weight: 500;
+      }
+
+      .perfume-listings {
+        padding: 30px clamp(22px, 5vw, 64px) 38px;
+        background: #eee6d9;
+      }
+
+      .perfume-listings-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .perfume-listings-heading h3 {
+        margin: 7px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(23px, 3vw, 34px);
+        font-weight: 500;
+        letter-spacing: -.04em;
+      }
+
+      .perfume-view-all {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 0;
+        border: 0;
+        color: #664d32;
+        background: transparent;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .perfume-empty {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 62px;
+        padding: 14px 16px;
+        border: 1px solid rgb(94 67 40 / 14%);
+        border-radius: 14px;
+        color: #76634e;
+        background: rgb(255 253 248 / 60%);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .perfume-empty p {
+        margin: 0;
+      }
+
+      @keyframes perfume-arrive {
+        from { opacity: 0; transform: translate(-50%, 28px) scale(.96); }
+        to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      }
+
+      @keyframes perfume-drift {
+        0%, 100% { transform: translateY(0) rotate(0); }
+        50% { transform: translateY(-7px) rotate(.5deg); }
       }
 
       .garment-dialog[hidden] {
@@ -1124,6 +1491,22 @@
         background: var(--clay);
       }
 
+      body.preview-motion-ready main > [data-reveal]:not(.preview-visible) {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      main > [data-reveal] {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);
+      }
+
+      @keyframes classic-preview-rise {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
       footer {
         padding: 23px 0;
         border-top: 1px solid var(--line);
@@ -1295,6 +1678,54 @@
           border-radius: 23px;
         }
 
+        .perfume {
+          margin-top: 24px;
+          border-radius: 23px;
+        }
+
+        .perfume-scene {
+          min-height: 390px;
+        }
+
+        .perfume-wordmark {
+          top: 39%;
+          font-size: clamp(124px, 33vw, 240px);
+        }
+
+        .perfume-product {
+          bottom: 11%;
+          width: clamp(158px, 40vw, 220px);
+          height: 74%;
+        }
+
+        .perfume-story {
+          grid-template-columns: 1fr;
+          gap: 26px;
+          padding: 28px 22px;
+        }
+
+        .perfume-notes {
+          max-width: 540px;
+        }
+
+        .perfume-listings {
+          padding: 24px 22px;
+        }
+
+        .perfume-listings-heading h3 {
+          font-size: 23px;
+        }
+
+        .perfume-listing-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .perfume-scene-caption,
+        .perfume-scene-index {
+          bottom: 13px;
+          font-size: 8px;
+        }
+
         .wardrobe-scene {
           margin: 20px -9px 0;
           padding: 48px 8px 8px;
@@ -1328,6 +1759,21 @@
         .wardrobe-garment {
           width: 108px;
           height: 145px;
+        }
+
+        .perfume-scene {
+          min-height: 350px;
+        }
+
+        .perfume-scene-top {
+          font-size: 7px;
+          letter-spacing: .12em;
+        }
+
+        .perfume-product {
+          bottom: 12%;
+          width: 154px;
+          height: 73%;
         }
 
         .wardrobe-name {
@@ -1487,6 +1933,7 @@
         </a>
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#categories">Categories</a>
+          <a href="#perfumes">Fragrances</a>
           <a href="#categories">Find listings</a>
           <a href="#premium">Crafted+</a>
           <a href="#sellers">For sellers</a>
@@ -1502,6 +1949,7 @@
         </button>
         <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
           <a href="#categories">Browse categories</a>
+          <a href="#perfumes">Fragrances</a>
           <a href="#categories">Find listings</a>
           <a href="#premium">Crafted+</a>
           <a href="#sellers">Start selling</a>
@@ -1510,7 +1958,7 @@
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="hero" data-reveal>
         <div>
           <div class="eyebrow">
             <span class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"></path><path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1 1-2.5Z"></path></svg></span>
@@ -1523,7 +1971,7 @@
           </p>
           <form class="search" id="search-form">
             <span class="search-icon icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></span>
-            <input id="search-input" aria-label="Search Crafted Men" placeholder="Search cars, homes, services..." />
+            <input id="search-input" aria-label="Search Crafted Men" placeholder="Search clothing, perfumes, cars..." />
             <button class="button" type="submit">Search <span class="icon"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span></button>
           </form>
           <div class="explore">
@@ -1573,7 +2021,7 @@
         </div>
       </section>
 
-      <section class="section" id="categories">
+      <section class="section" id="categories" data-reveal>
         <div class="section-heading">
           <div>
             <p class="section-kicker">Begin anywhere</p>
@@ -1586,6 +2034,10 @@
           <button class="category" data-category="Clothing">
             <span class="category-icon icon" style="background:#eee8dd"><svg viewBox="0 0 24 24"><path d="m16 4 4 2-2 4v10H6V10L4 6l4-2 2 3h4l2-3Z"></path></svg></span>
             <span class="category-copy"><span><span class="category-title">Clothing</span><span class="category-hint">Independent labels &amp; essentials</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
+          </button>
+          <button class="category" data-category="Perfumes">
+            <span class="category-icon icon" style="background:#e9e0d0"><svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v4l-4 3v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-9l-4-3V3M7 10h10"></path></svg></span>
+            <span class="category-copy"><span><span class="category-title">Perfumes</span><span class="category-hint">Find your signature scent</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
           <button class="category" data-category="Cars">
             <span class="category-icon icon" style="background:#dce8e1"><svg viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5M3 11h18v7H3z"></path><path d="M6 18v2m12-2v2M6 14h.01M18 14h.01"></path></svg></span>
@@ -1606,7 +2058,7 @@
         </div>
       </section>
 
-      <section class="wardrobe" id="wardrobe" aria-labelledby="wardrobe-title">
+      <section class="wardrobe" id="wardrobe" data-reveal aria-labelledby="wardrobe-title">
         <div class="wardrobe-heading">
           <p class="wardrobe-kicker">A more personal way to browse</p>
           <h2 id="wardrobe-title">Choose a piece that feels like you.</h2>
@@ -1645,7 +2097,65 @@
         <p class="wardrobe-details-hint">Choose a piece to view the front and back, then select your fit and color.</p>
       </section>
 
-      <section class="seller" id="sellers">
+      <section class="perfume" id="perfumes" data-reveal aria-labelledby="perfume-title">
+        <div class="perfume-scene">
+          <div class="perfume-scene-top"><span>CRAFTED MEN <i>·</i> PARFUM COLLECTION</span><span>EAU DE PARFUM <i>·</i> 01</span></div>
+          <p class="perfume-wordmark" aria-hidden="true">Ambre</p>
+          <div class="perfume-spotlight" aria-hidden="true"></div>
+          <div class="perfume-product" aria-label="Amber fragrance in a faceted glass bottle">
+            <svg class="perfume-bottle-art" viewBox="0 0 280 470" role="img" aria-label="Crafted Men Ambre eau de parfum">
+              <defs>
+                <linearGradient id="preview-glass" x1="0" x2="1"><stop stop-color="#f5ddbd" stop-opacity=".8"/><stop offset=".2" stop-color="#fff8e8" stop-opacity=".18"/><stop offset=".54" stop-color="#f8e7ca" stop-opacity=".08"/><stop offset=".84" stop-color="#fff1d5" stop-opacity=".4"/><stop offset="1" stop-color="#d5a56b" stop-opacity=".76"/></linearGradient>
+                <linearGradient id="preview-amber" x1=".15" x2=".85" y1="0" y2="1"><stop stop-color="#f5bd65" stop-opacity=".2"/><stop offset=".35" stop-color="#bd551b" stop-opacity=".83"/><stop offset=".78" stop-color="#77220e" stop-opacity=".96"/><stop offset="1" stop-color="#39110d"/></linearGradient>
+                <linearGradient id="preview-cap" x1="0" x2="1"><stop stop-color="#130d0c"/><stop offset=".22" stop-color="#44312a"/><stop offset=".43" stop-color="#17100e"/><stop offset=".82" stop-color="#090909"/><stop offset="1" stop-color="#5a4030"/></linearGradient>
+                <linearGradient id="preview-label" x1="0" x2="1"><stop stop-color="#d2bb8b"/><stop offset=".45" stop-color="#f3e5c6"/><stop offset="1" stop-color="#c1a16a"/></linearGradient>
+                <linearGradient id="preview-highlight" x1="0" x2="1"><stop stop-color="white" stop-opacity=".8"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+                <filter id="preview-shadow" x="-50%" y="-30%" width="200%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+              </defs>
+              <ellipse cx="140" cy="442" rx="82" ry="15" fill="#170a08" opacity=".7" filter="url(#preview-shadow)"/>
+              <path d="M111 32h58l-4 84h-50z" fill="url(#preview-cap)" stroke="#d1ad75" stroke-opacity=".7" stroke-width="2"/>
+              <path d="M121 38h5v68h-5z" fill="url(#preview-highlight)" opacity=".4"/>
+              <path d="M105 111h70v20h-70z" fill="#bb9157" stroke="#f4ddb2" stroke-opacity=".75" stroke-width="2"/>
+              <path d="M92 127h96c28 0 44 20 44 49v220c0 25-18 40-43 40H91c-25 0-43-15-43-40V176c0-29 16-49 44-49z" fill="url(#preview-glass)" stroke="#f0d6aa" stroke-opacity=".88" stroke-width="5"/>
+              <path d="M66 200c0-23 12-36 33-36h82c21 0 33 13 33 36v184c0 17-12 27-29 27H95c-17 0-29-10-29-27z" fill="url(#preview-amber)"/>
+              <path d="M76 187c0-20 9-29 27-29h74c18 0 27 9 27 29v18H76z" fill="#f4c479" opacity=".18"/>
+              <path d="M57 181c0-29 13-43 36-43h9c-21 12-26 28-26 50v207c0 17 8 28 21 34-23-3-40-17-40-41z" fill="url(#preview-highlight)" opacity=".72"/>
+              <path d="M218 180c-4-19-13-30-29-37h8c21 0 37 15 39 42v209c0 20-12 34-31 39 9-9 13-20 13-36z" fill="#fff5dc" opacity=".3"/>
+              <path d="M88 413h104c12 0 22-4 29-11-3 20-16 30-38 30H98c-22 0-35-10-38-30 7 7 16 11 28 11z" fill="#fff0cf" opacity=".58"/>
+              <rect x="76" y="246" width="128" height="92" rx="2" fill="url(#preview-label)" stroke="#795538" stroke-opacity=".88" stroke-width="2"/>
+              <path d="M84 254h112v76H84z" fill="none" stroke="#775738" stroke-opacity=".45"/>
+              <text x="140" y="278" fill="#503723" font-family="Georgia,serif" font-size="10" letter-spacing="3" text-anchor="middle">CRAFTED MEN</text>
+              <path d="M105 286h70" stroke="#775738" stroke-opacity=".48"/>
+              <text x="140" y="313" fill="#402719" font-family="Georgia,serif" font-size="22" letter-spacing="4" text-anchor="middle">AMBRE</text>
+              <text x="140" y="326" fill="#604630" font-family="Arial,sans-serif" font-size="6" letter-spacing="2" text-anchor="middle">EAU DE PARFUM</text>
+              <path d="M90 169h8v214h-8z" fill="white" opacity=".28"/><path d="M200 173h4v207h-4z" fill="white" opacity=".38"/>
+            </svg>
+          </div>
+          <div class="perfume-stone" aria-hidden="true"></div>
+          <div class="perfume-velvet" aria-hidden="true"></div>
+          <p class="perfume-scene-caption">A study in warmth, light &amp; lasting impression</p>
+          <span class="perfume-scene-index" aria-hidden="true">No. 01</span>
+        </div>
+        <div class="perfume-story">
+          <div>
+            <p class="perfume-kicker">The fragrance edit</p>
+            <h2 id="perfume-title">A scent that stays with you.</h2>
+            <p class="perfume-intro">Find a fragrance with a little more character. Discover scents from independent sellers and connect directly to learn more.</p>
+            <button class="perfume-link" type="button" data-category="Perfumes">Explore fragrances <span class="icon"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span></button>
+          </div>
+          <div class="perfume-notes" aria-label="Fragrance notes">
+            <div><span>01</span><p>Opening</p><strong>Bergamot</strong></div>
+            <div><span>02</span><p>Heart</p><strong>Warm spices</strong></div>
+            <div><span>03</span><p>Finish</p><strong>Amber &amp; cedar</strong></div>
+          </div>
+        </div>
+        <div class="perfume-listings">
+          <div class="perfume-listings-heading"><div><p class="perfume-kicker">From the marketplace</p><h3>Fragrances from our sellers</h3></div><button class="perfume-view-all" type="button" data-category="Perfumes">View all <span class="icon"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span></button></div>
+          <div class="perfume-empty"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg><p>Fragrance listings from local sellers will appear here. Browse the category to check back, or be the first to list a scent.</p></div>
+        </div>
+      </section>
+
+      <section class="seller" id="sellers" data-reveal>
         <div class="seller-copy">
           <span class="seller-symbol icon"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6Zm2 0v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path></svg></span>
           <p class="section-kicker">A marketplace built for people</p>
@@ -1661,7 +2171,7 @@
         </div>
       </section>
 
-      <section class="premium" id="premium">
+      <section class="premium" id="premium" data-reveal>
         <div class="premium-copy">
           <span class="premium-badge"><span class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z"></path></svg></span> Crafted+</span>
           <h2>A little more for the way you move.</h2>
@@ -1897,11 +2407,16 @@
         showToast(query ? `Your search for "${query}" is ready in the full marketplace.` : "Enter a product, place, or service to search.");
       });
 
-      document.querySelectorAll(".category, .find-card").forEach((button) => {
+      document.querySelectorAll(".category, .find-card, .perfume-link, .perfume-view-all").forEach((button) => {
         button.addEventListener("click", () => {
           if (button.dataset.category === "Clothing") {
             document.querySelector("#wardrobe").scrollIntoView({ behavior: "smooth", block: "start" });
             showToast("Browse the clothing rail below.");
+            return;
+          }
+          if (button.dataset.category === "Perfumes") {
+            document.querySelector("#perfumes").scrollIntoView({ behavior: "smooth", block: "start" });
+            showToast("Browse fragrance listings in the full marketplace.");
             return;
           }
           showToast(`${button.dataset.category} listings are available in the full marketplace.`);
@@ -1936,6 +2451,21 @@
           menuButton.setAttribute("aria-label", "Open navigation");
         }
       });
+
+      const revealSections = document.querySelectorAll("main > [data-reveal]");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+        revealSections.forEach((section) => section.classList.add("preview-visible"));
+      } else {
+        document.body.classList.add("preview-motion-ready");
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("preview-visible");
+            revealObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+        revealSections.forEach((section) => revealObserver.observe(section));
+      }
     </script>
   </body>
 </html>

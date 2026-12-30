@@ -84,7 +84,9 @@ export async function upsertMarketplaceProfile(input: {
   return getMarketplaceProfile(input.userId);
 }
 
-export async function searchPublishedListings(input: { query?: string; category?: "clothing" | "cars" | "homes" | "electronics" | "services" }) {
+type ListingCategory = typeof listings.$inferInsert["category"];
+
+export async function searchPublishedListings(input: { query?: string; category?: ListingCategory }) {
   const db = await getDb();
   if (!db) return [];
   const conditions = [eq(listings.status, "published")];
@@ -128,7 +130,7 @@ export async function searchNearbyListings(input: {
   longitudeE6: number;
   radiusKm: number;
   query?: string;
-  category?: "clothing" | "cars" | "homes" | "electronics" | "services";
+  category?: ListingCategory;
 }) {
   const listingsForSearch = await searchPublishedListings(input);
   return listingsForSearch
@@ -139,7 +141,7 @@ export async function searchNearbyListings(input: {
 }
 
 export async function createListing(input: {
-  sellerProfileId: number; title: string; description: string; category: "clothing" | "cars" | "homes" | "electronics" | "services";
+  sellerProfileId: number; title: string; description: string; category: ListingCategory;
   priceCents?: number; currency: string; location?: string; imageUrls?: string[];
 }) {
   const db = await getDb();
@@ -183,7 +185,7 @@ export async function getSellerListing(userId: number, listingId: number) {
 }
 
 export async function updateSellerListing(input: {
-  listingId: number; sellerProfileId: number; title: string; description: string; category: "clothing" | "cars" | "homes" | "electronics" | "services";
+  listingId: number; sellerProfileId: number; title: string; description: string; category: ListingCategory;
   priceCents?: number; currency: string; location?: string; imageUrls?: string[]; status: "draft" | "published" | "archived";
 }) {
   const db = await getDb();

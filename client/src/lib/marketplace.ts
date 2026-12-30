@@ -1,6 +1,6 @@
-import { CarFront, House, Laptop, Shirt, Wrench } from "lucide-react";
+import { CarFront, FlaskConical, House, Laptop, Shirt, Wrench } from "lucide-react";
 
-export const MARKETPLACE_CATEGORIES = ["clothing", "cars", "homes", "electronics", "services"] as const;
+export const MARKETPLACE_CATEGORIES = ["clothing", "cars", "homes", "electronics", "services", "perfumes"] as const;
 export type MarketplaceCategory = (typeof MARKETPLACE_CATEGORIES)[number];
 
 export const categoryPresentation: Record<MarketplaceCategory, { label: string; icon: typeof Shirt; tone: string }> = {
@@ -9,6 +9,7 @@ export const categoryPresentation: Record<MarketplaceCategory, { label: string; 
   homes: { label: "Homes", icon: House, tone: "bg-[#e8e4ef]" },
   electronics: { label: "Electronics", icon: Laptop, tone: "bg-[#e1e9ed]" },
   services: { label: "Services", icon: Wrench, tone: "bg-[#f0e3db]" },
+  perfumes: { label: "Perfumes", icon: FlaskConical, tone: "bg-[#e9e0d0]" },
 };
 
 export function formatCategory(value: string) {

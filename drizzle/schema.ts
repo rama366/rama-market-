@@ -33,7 +33,7 @@ export const listings = mysqlTable("listings", {
   sellerProfileId: int("sellerProfileId").notNull(),
   title: varchar("title", { length: 180 }).notNull(),
   description: text("description").notNull(),
-  category: mysqlEnum("category", ["clothing", "cars", "homes", "electronics", "services"]).notNull(),
+  category: mysqlEnum("category", ["clothing", "cars", "homes", "electronics", "services", "perfumes"]).notNull(),
   priceCents: int("priceCents"),
   currency: varchar("currency", { length: 3 }).default("USD").notNull(),
   location: varchar("location", { length: 160 }),

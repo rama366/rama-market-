@@ -5,8 +5,9 @@ Crafted Men is a full-stack marketplace for discovering products and services, c
 ## What is included
 
 - Public marketplace home page and universal listing search.
-- Categories for clothing, cars, homes, electronics, and services.
+- Categories for clothing, perfumes, cars, homes, electronics, and services.
 - Interactive clothing rail with seller photos, image browsing, wishlist actions, and size/color preferences that sellers confirm through the existing enquiry flow.
+- Classic fragrance discovery with an original animated glass-bottle illustration, scent-note styling, and seller listings from the shared marketplace directory.
 - Buyer and seller onboarding backed by Manus OAuth.
 - Seller profiles with editable business details, city, phone, bio, and geocoded coordinates.
 - Seller listing creation, editing, archiving, publishing, and multi-photo uploads.
@@ -51,7 +52,7 @@ Open the local preview at `http://localhost:3000` unless the development server 
 
 ## Quick visual preview
 
-Open `preview.html` in a browser to see the refreshed responsive homepage without installing the project dependencies. Search, category, and account controls in this static preview show illustrative feedback; use the full application to access marketplace data, authentication, and seller tools.
+Open `preview.html` in a browser to see the refreshed responsive homepage, animated perfume campaign, and clothing rail without installing the project dependencies. Search, category, and account controls in this static preview show illustrative feedback; use the full application to access marketplace data, authentication, and seller tools.
 
 ## Environment configuration
 
@@ -87,6 +88,8 @@ The convenience script is:
 ```bash
 pnpm run db:push
 ```
+
+Apply the committed perfume-category migration before publishing perfume listings to an existing database.
 
 Run migrations only against the intended database. Never use production credentials during local experiments, and do not insert sample or test data into a shared production database.
 

@@ -1,0 +1,121 @@
+.classic-home {
+  --classic-brass: #a7834f;
+  --classic-clay: #9d5945;
+  background:
+    radial-gradient(ellipse at 82% 14%, rgb(198 172 129 / 7%), transparent 27%),
+    #f7f5ee;
+  color: #2f382d;
+}
+
+.classic-home [class~="text-[#193d2b]"] {
+  color: #3d2b23;
+}
+
+.classic-home [class~="text-[#31513f]"],
+.classic-home [class~="text-[#355540]"] {
+  color: #65513e;
+}
+
+.classic-home [class~="bg-[#193d2b]"] {
+  background-color: #3d2b23;
+}
+
+.classic-home [class~="bg-[#204733]"] {
+  background-color: #51402f;
+}
+
+.classic-home [class~="bg-[#e9eddf]"] {
+  background-color: #efecdf;
+}
+
+.classic-home [class~="bg-[#edf0e7]"] {
+  background-color: #eee8dc;
+}
+
+.classic-home [class~="text-[#c7d0a6]"] {
+  color: #d3b579;
+}
+
+.classic-home .home-announcement {
+  background: linear-gradient(105deg, #32251d, #493223 54%, #32251d);
+  letter-spacing: .17em;
+}
+
+.classic-home .home-header {
+  background: rgb(249 247 240 / 92%);
+  box-shadow: 0 5px 25px -23px rgb(57 40 28 / 45%);
+}
+
+.classic-home .home-hero {
+  background:
+    radial-gradient(ellipse at 98% 0%, rgb(187 154 100 / 18%), transparent 43%),
+    linear-gradient(135deg, #eeecdf, #f0eee5 48%, #e6e1d2);
+  box-shadow: inset 0 1px rgb(255 255 255 / 80%), 0 18px 45px -38px rgb(61 48 31 / 47%);
+}
+
+.classic-home .home-hero h1,
+.classic-home [data-reveal] h2 {
+  text-wrap: balance;
+}
+
+.classic-home .home-logo-mark {
+  background: linear-gradient(145deg, #554130, #30251e);
+  box-shadow: 0 4px 12px -7px rgb(48 37 30 / 75%);
+}
+
+.classic-home .home-button-primary {
+  background: linear-gradient(110deg, #443224, #33251d);
+}
+
+.classic-home .home-button-primary:hover {
+  background: #63482d;
+}
+
+.classic-home .home-button-primary {
+  background: linear-gradient(110deg, #443224, #33251d);
+}
+
+.classic-home ::selection {
+  color: #fffaf0;
+  background: #846747;
+}
+
+.classic-home.motion-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.classic-home [data-reveal] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.classic-home [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.classic-home .home-hero h1 {
+  animation: classic-title-arrive .9s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.classic-home .home-hero form {
+  animation: classic-title-arrive .9s .12s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes classic-title-arrive {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .classic-home [data-reveal],
+  .classic-home .home-hero h1,
+  .classic-home .home-hero form {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

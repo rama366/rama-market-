@@ -1,10 +1,12 @@
 import { startLogin } from "@/const";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { PerfumeShowcase } from "@/components/PerfumeShowcase";
 import {
   ArrowRight,
   ArrowUpRight,
   CarFront,
   ChevronRight,
+  FlaskConical,
   Gem,
   Heart,
   House,
@@ -22,9 +24,11 @@ import {
 } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 import { useLocation } from "wouter";
+import "./Home.css";
 
 const categories = [
   { name: "Clothing", hint: "Independent labels & essentials", icon: Shirt, tone: "bg-[#eee8dd]" },
+  { name: "Perfumes", hint: "Find your signature scent", icon: FlaskConical, tone: "bg-[#e9e0d0]" },
   { name: "Cars", hint: "Vehicles & transport", icon: CarFront, tone: "bg-[#dce8e1]" },
   { name: "Homes", hint: "Spaces made for living", icon: House, tone: "bg-[#e8e4ef]" },
   { name: "Electronics", hint: "Tools for modern life", icon: Laptop, tone: "bg-[#e1e9ed]" },
@@ -38,6 +42,27 @@ export default function Home() {
   const { isAuthenticated } = useAuth();
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const root = document.querySelector(".classic-home");
+    if (!root) return;
+    const sections = root.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      sections.forEach((section) => section.classList.add("is-visible"));
+      return;
+    }
+
+    root.classList.add("motion-ready");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const journey = window.localStorage.getItem("rama-marketplace-path");
@@ -62,21 +87,22 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f7f6f1] font-['DM_Sans'] text-[#183426] selection:bg-[#c8d0a8] selection:text-[#183426]">
-      <div className="border-b border-[#183426]/10 bg-[#193d2b] px-4 py-2.5 text-center text-[10px] font-medium tracking-[0.14em] text-[#f9f7f0] sm:text-xs">
+    <div className="classic-home min-h-screen overflow-x-hidden font-['DM_Sans'] selection:bg-[#c8d0a8] selection:text-[#183426]">
+      <div className="home-announcement border-b border-[#183426]/10 px-4 py-2.5 text-center text-[10px] font-medium tracking-[0.14em] text-[#f9f7f0] sm:text-xs">
         A more considered way to find, sell, and connect.
       </div>
 
-      <header className="sticky top-0 z-30 border-b border-[#193d2b]/8 bg-[#f7f6f1]/90 backdrop-blur-xl">
+      <header className="home-header sticky top-0 z-30 border-b border-[#193d2b]/8 backdrop-blur-xl">
         <div className="relative mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 md:px-10 lg:px-14">
           <button onClick={() => setLocation("/")} className="flex items-center gap-2.5 text-left" aria-label="Crafted Men home">
-            <span className="grid size-9 place-items-center rounded-2xl bg-[#193d2b] text-sm font-bold text-[#f8f7f1]">C</span>
+            <span className="home-logo-mark grid size-9 place-items-center rounded-2xl text-sm font-bold text-[#f8f7f1]">C</span>
             <span className="text-lg font-semibold tracking-[-0.07em] text-[#193d2b]">CRAFTED MEN</span>
             <span className="hidden border-l border-[#193d2b]/20 pl-2 text-[9px] font-medium tracking-[0.16em] text-[#193d2b]/70 sm:inline">MARKETPLACE</span>
           </button>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-medium text-[#31513f] lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 text-sm font-medium text-[#31513f] xl:gap-8 lg:flex">
             <button onClick={() => document.getElementById("categories")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Categories</button>
+            <button onClick={() => document.getElementById("perfumes")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Fragrances</button>
             <button onClick={() => setLocation("/listings")} className="transition-colors hover:text-[#b85a3f]">Find listings</button>
             <button onClick={() => document.getElementById("premium")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Crafted+</button>
             <button onClick={() => storeJourney("seller")} className="transition-colors hover:text-[#b85a3f]">For sellers</button>
@@ -94,6 +120,7 @@ export default function Home() {
             <div id="mobile-navigation" className="absolute left-5 right-5 top-[72px] rounded-[1.5rem] border border-[#193d2b]/10 bg-[#fcfbf7] p-4 shadow-xl sm:hidden">
               {[
                 ["Browse categories", () => document.getElementById("categories")?.scrollIntoView({ behavior: "smooth" })],
+                ["Fragrances", () => document.getElementById("perfumes")?.scrollIntoView({ behavior: "smooth" })],
                 ["Find listings", () => setLocation("/listings")],
                 ["Crafted+", () => document.getElementById("premium")?.scrollIntoView({ behavior: "smooth" })],
                 ["Start selling", () => storeJourney("seller")],
@@ -108,8 +135,8 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="mx-auto max-w-[1440px] px-5 pb-14 pt-8 md:px-10 md:pb-20 md:pt-12 lg:px-14">
-          <div className="grid items-center gap-12 overflow-hidden rounded-[2rem] border border-[#193d2b]/8 bg-[#e9eddf] px-6 py-9 sm:rounded-[2.75rem] sm:px-10 sm:py-12 lg:grid-cols-[1fr_0.9fr] lg:gap-10 lg:px-16 lg:py-16">
+        <section data-reveal className="home-hero mx-auto max-w-[1440px] px-5 pb-14 pt-8 md:px-10 md:pb-20 md:pt-12 lg:px-14">
+          <div className="grid items-center gap-12 overflow-hidden rounded-[2rem] border border-[#193d2b]/8 px-6 py-9 sm:rounded-[2.75rem] sm:px-10 sm:py-12 lg:grid-cols-[1fr_0.9fr] lg:gap-10 lg:px-16 lg:py-16">
             <div className="max-w-[640px]">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#193d2b]/15 bg-white/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#355540]">
                 <Sparkles className="size-3.5 text-[#b85a3f]" /> One place. Every possibility.
@@ -124,9 +151,9 @@ export default function Home() {
               <form onSubmit={submitSearch} className="mt-8 max-w-[620px] rounded-[1.2rem] border border-[#193d2b]/8 bg-[#fcfbf7] p-2 shadow-[0_22px_60px_-30px_rgba(25,61,43,0.35)] sm:rounded-full sm:p-2.5">
                 <div className="flex items-center gap-2">
                   <Search className="ml-2 size-5 shrink-0 text-[#779080]" />
-                  <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search cars, homes, services..." className="h-12 min-w-0 flex-1 bg-transparent px-1 text-sm text-[#193d2b] outline-none placeholder:text-[#7e8f82] sm:text-base" aria-label="Search Crafted Men" />
-                  <button type="submit" className="hidden items-center gap-2 rounded-full bg-[#193d2b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#285941] active:scale-[0.97] sm:inline-flex">Search <ArrowRight className="size-4" /></button>
-                  <button type="submit" className="grid size-11 shrink-0 place-items-center rounded-full bg-[#193d2b] text-white sm:hidden" aria-label="Submit search"><ArrowRight className="size-4" /></button>
+                  <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search perfumes, clothing, cars..." className="h-12 min-w-0 flex-1 bg-transparent px-1 text-sm text-[#193d2b] outline-none placeholder:text-[#7e8f82] sm:text-base" aria-label="Search Crafted Men" />
+                  <button type="submit" className="home-button-primary hidden items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white transition active:scale-[0.97] sm:inline-flex">Search <ArrowRight className="size-4" /></button>
+                  <button type="submit" className="home-button-primary grid size-11 shrink-0 place-items-center rounded-full text-white sm:hidden" aria-label="Submit search"><ArrowRight className="size-4" /></button>
                 </div>
               </form>
 
@@ -178,7 +205,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="categories" className="mx-auto max-w-[1440px] scroll-mt-6 px-5 py-10 md:px-10 lg:px-14">
+        <section id="categories" data-reveal className="mx-auto max-w-[1440px] scroll-mt-6 px-5 py-10 md:px-10 lg:px-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#b85a3f]">Begin anywhere</p>
@@ -186,7 +213,7 @@ export default function Home() {
             </div>
             <button onClick={() => setLocation("/listings")} className="group flex items-center gap-1 text-sm font-semibold text-[#193d2b]">All categories <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></button>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map(({ name, hint, icon: Icon, tone }) => (
               <button key={name} onClick={() => setLocation(`/listings?category=${name.toLowerCase()}`)} className="group rounded-[1.4rem] border border-[#193d2b]/8 bg-[#fcfbf7] p-4 text-left transition duration-200 hover:-translate-y-1 hover:border-[#193d2b]/20 hover:shadow-[0_20px_35px_-28px_rgba(25,61,43,0.8)]">
                 <div className={`mb-9 grid size-11 place-items-center rounded-2xl ${tone} text-[#193d2b]`}><Icon className="size-5" /></div>
@@ -196,7 +223,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-14">
+        <PerfumeShowcase />
+
+        <section data-reveal className="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-14">
           <div className="grid overflow-hidden rounded-[2rem] bg-[#193d2b] lg:grid-cols-[0.88fr_1.12fr]">
             <div className="p-8 sm:p-12 lg:p-14">
               <div className="grid size-11 place-items-center rounded-2xl bg-[#c7d0a6] text-[#193d2b]"><Store className="size-5" /></div>
@@ -216,7 +245,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="premium" className="mx-auto max-w-[1440px] scroll-mt-6 px-5 pb-16 pt-6 md:px-10 lg:px-14 lg:pb-24">
+        <section id="premium" data-reveal className="mx-auto max-w-[1440px] scroll-mt-6 px-5 pb-16 pt-6 md:px-10 lg:px-14 lg:pb-24">
           <div className="relative overflow-hidden rounded-[2rem] border border-[#b85a3f]/15 bg-[#f4ebe1] p-7 sm:p-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:p-14">
             <Gem className="absolute -right-8 -top-8 size-44 text-[#d87b5e]/10" strokeWidth={1} />
             <div className="relative max-w-[680px]">

@@ -82,6 +82,15 @@ describe("marketplace procedures", () => {
     expect(db.createListing).toHaveBeenCalledWith(expect.objectContaining({ sellerProfileId: 9, category: "homes", title: "Restored oak dining table" }));
   });
 
+  it("allows sellers to publish perfume listings", async () => {
+    vi.mocked(db.getMarketplaceProfile).mockResolvedValue({ id: 9, userId: 21, accountType: "seller" } as never);
+    vi.mocked(db.createListing).mockResolvedValue(44 as never);
+    const caller = appRouter.createCaller(context());
+
+    await expect(caller.marketplace.createListing({ title: "Amber and cedar eau de parfum", description: "A warm eau de parfum with a layered amber accord, dry cedar, and a long-lasting finish.", category: "perfumes", currency: "USD", priceCents: 8500, location: "Lagos" })).resolves.toEqual({ id: 44 });
+    expect(db.createListing).toHaveBeenCalledWith(expect.objectContaining({ sellerProfileId: 9, category: "perfumes", title: "Amber and cedar eau de parfum" }));
+  });
+
   it("does not allow a buyer profile to publish a seller listing", async () => {
     vi.mocked(db.getMarketplaceProfile).mockResolvedValue({ id: 9, userId: 21, accountType: "buyer" } as never);
     const caller = appRouter.createCaller(context());
