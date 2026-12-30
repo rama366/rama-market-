@@ -67,62 +67,64 @@ export default function Home() {
         A more considered way to find, sell, and connect.
       </div>
 
-      <header className="relative z-30 mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 md:px-10 lg:px-14">
-        <button onClick={() => setLocation("/")} className="flex items-center gap-2.5 text-left" aria-label="Crafted Men home">
-          <span className="grid size-9 place-items-center rounded-full bg-[#193d2b] text-sm font-bold text-[#f8f7f1]">C</span>
-          <span className="text-lg font-semibold tracking-[-0.07em] text-[#193d2b]">CRAFTED MEN</span>
-          <span className="hidden border-l border-[#193d2b]/20 pl-2 text-[9px] font-medium tracking-[0.16em] text-[#193d2b]/70 sm:inline">MARKETPLACE</span>
-        </button>
+      <header className="sticky top-0 z-30 border-b border-[#193d2b]/8 bg-[#f7f6f1]/90 backdrop-blur-xl">
+        <div className="relative mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 md:px-10 lg:px-14">
+          <button onClick={() => setLocation("/")} className="flex items-center gap-2.5 text-left" aria-label="Crafted Men home">
+            <span className="grid size-9 place-items-center rounded-2xl bg-[#193d2b] text-sm font-bold text-[#f8f7f1]">C</span>
+            <span className="text-lg font-semibold tracking-[-0.07em] text-[#193d2b]">CRAFTED MEN</span>
+            <span className="hidden border-l border-[#193d2b]/20 pl-2 text-[9px] font-medium tracking-[0.16em] text-[#193d2b]/70 sm:inline">MARKETPLACE</span>
+          </button>
 
-        <nav className="hidden items-center gap-8 text-sm font-medium text-[#31513f] lg:flex">
-          <button onClick={() => document.getElementById("categories")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Browse</button>
-          <button onClick={() => setLocation("/listings") } className="transition-colors hover:text-[#b85a3f]">Find listings</button>
-          <button onClick={() => document.getElementById("premium")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Crafted+</button>
-          <button onClick={() => storeJourney("seller")} className="transition-colors hover:text-[#b85a3f]">For sellers</button>
-        </nav>
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-medium text-[#31513f] lg:flex">
+            <button onClick={() => document.getElementById("categories")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Categories</button>
+            <button onClick={() => setLocation("/listings")} className="transition-colors hover:text-[#b85a3f]">Find listings</button>
+            <button onClick={() => document.getElementById("premium")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Crafted+</button>
+            <button onClick={() => storeJourney("seller")} className="transition-colors hover:text-[#b85a3f]">For sellers</button>
+          </nav>
 
-        <div className="hidden items-center gap-2 sm:flex">
-          <button onClick={() => storeJourney("buyer")} className="rounded-full px-4 py-2.5 text-sm font-semibold text-[#193d2b] transition-colors hover:bg-[#193d2b]/5">Sign in</button>
-          <button onClick={() => storeJourney("seller")} className="rounded-full bg-[#193d2b] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_25px_-13px_rgba(25,61,43,0.8)] transition hover:-translate-y-0.5 hover:bg-[#285941] active:scale-[0.97]">Start selling</button>
-        </div>
-        <button onClick={() => setMenuOpen(!menuOpen)} className="grid size-10 place-items-center rounded-full border border-[#193d2b]/15 text-[#193d2b] sm:hidden" aria-label="Open navigation">
-          {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-
-        {menuOpen && (
-          <div className="absolute left-5 right-5 top-[72px] rounded-[1.5rem] border border-[#193d2b]/10 bg-[#fcfbf7] p-4 shadow-xl sm:hidden">
-            {[
-              ["Browse categories", () => document.getElementById("categories")?.scrollIntoView({ behavior: "smooth" })],
-              ["Find listings", () => setLocation("/listings")],
-              ["Crafted+", () => document.getElementById("premium")?.scrollIntoView({ behavior: "smooth" })],
-              ["Start selling", () => storeJourney("seller")],
-            ].map(([label, action]) => (
-              <button key={label as string} onClick={() => { setMenuOpen(false); (action as () => void)(); }} className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm font-semibold text-[#193d2b] hover:bg-[#edf0e7]">
-                {label as string}<ChevronRight className="size-4" />
-              </button>
-            ))}
+          <div className="hidden items-center gap-2 sm:flex">
+            <button onClick={() => storeJourney("buyer")} className="rounded-full px-4 py-2.5 text-sm font-semibold text-[#193d2b] transition-colors hover:bg-[#193d2b]/5">Sign in</button>
+            <button onClick={() => storeJourney("seller")} className="rounded-full bg-[#193d2b] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_25px_-13px_rgba(25,61,43,0.8)] transition hover:-translate-y-0.5 hover:bg-[#285941] active:scale-[0.97]">Start selling</button>
           </div>
-        )}
+          <button onClick={() => setMenuOpen(!menuOpen)} className="grid size-10 place-items-center rounded-full border border-[#193d2b]/15 text-[#193d2b] sm:hidden" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation">
+            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+
+          {menuOpen && (
+            <div id="mobile-navigation" className="absolute left-5 right-5 top-[72px] rounded-[1.5rem] border border-[#193d2b]/10 bg-[#fcfbf7] p-4 shadow-xl sm:hidden">
+              {[
+                ["Browse categories", () => document.getElementById("categories")?.scrollIntoView({ behavior: "smooth" })],
+                ["Find listings", () => setLocation("/listings")],
+                ["Crafted+", () => document.getElementById("premium")?.scrollIntoView({ behavior: "smooth" })],
+                ["Start selling", () => storeJourney("seller")],
+              ].map(([label, action]) => (
+                <button key={label as string} onClick={() => { setMenuOpen(false); (action as () => void)(); }} className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm font-semibold text-[#193d2b] hover:bg-[#edf0e7]">
+                  {label as string}<ChevronRight className="size-4" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </header>
 
       <main>
-        <section className="mx-auto max-w-[1440px] px-5 pb-14 pt-3 md:px-10 md:pb-20 lg:px-14">
-          <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#dfe4d4] px-6 pb-10 pt-12 sm:rounded-[2.75rem] sm:px-10 sm:pt-16 lg:min-h-[600px] lg:px-16 lg:pt-24">
-            <div className="relative z-10 max-w-[660px]">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#193d2b]/15 bg-[#f9f8f2]/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#355540] backdrop-blur">
+        <section className="mx-auto max-w-[1440px] px-5 pb-14 pt-8 md:px-10 md:pb-20 md:pt-12 lg:px-14">
+          <div className="grid items-center gap-12 overflow-hidden rounded-[2rem] border border-[#193d2b]/8 bg-[#e9eddf] px-6 py-9 sm:rounded-[2.75rem] sm:px-10 sm:py-12 lg:grid-cols-[1fr_0.9fr] lg:gap-10 lg:px-16 lg:py-16">
+            <div className="max-w-[640px]">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#193d2b]/15 bg-white/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#355540]">
                 <Sparkles className="size-3.5 text-[#b85a3f]" /> One place. Every possibility.
               </div>
               <h1 className="max-w-[630px] font-['Playfair_Display'] text-5xl leading-[0.96] tracking-[-0.055em] text-[#193d2b] sm:text-6xl lg:text-7xl">
                 Find what moves <em className="font-normal text-[#b85a3f]">your world.</em>
               </h1>
               <p className="mt-6 max-w-[510px] text-base leading-7 text-[#355540] sm:text-lg">
-                Crafted Men brings together remarkable products, places, and people—so whatever you are looking for, your next connection starts here.
+                Discover remarkable products, places, and people. Whatever you are looking for, your next connection starts here.
               </p>
 
-              <form onSubmit={submitSearch} className="mt-9 max-w-[620px] rounded-[1.2rem] bg-[#fcfbf7] p-2 shadow-[0_22px_60px_-30px_rgba(25,61,43,0.45)] sm:rounded-full sm:p-2.5">
+              <form onSubmit={submitSearch} className="mt-8 max-w-[620px] rounded-[1.2rem] border border-[#193d2b]/8 bg-[#fcfbf7] p-2 shadow-[0_22px_60px_-30px_rgba(25,61,43,0.35)] sm:rounded-full sm:p-2.5">
                 <div className="flex items-center gap-2">
                   <Search className="ml-2 size-5 shrink-0 text-[#779080]" />
-                  <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search for anything—cars, homes, services..." className="h-12 min-w-0 flex-1 bg-transparent px-1 text-sm text-[#193d2b] outline-none placeholder:text-[#7e8f82] sm:text-base" aria-label="Search Crafted Men" />
+                  <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search cars, homes, services..." className="h-12 min-w-0 flex-1 bg-transparent px-1 text-sm text-[#193d2b] outline-none placeholder:text-[#7e8f82] sm:text-base" aria-label="Search Crafted Men" />
                   <button type="submit" className="hidden items-center gap-2 rounded-full bg-[#193d2b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#285941] active:scale-[0.97] sm:inline-flex">Search <ArrowRight className="size-4" /></button>
                   <button type="submit" className="grid size-11 shrink-0 place-items-center rounded-full bg-[#193d2b] text-white sm:hidden" aria-label="Submit search"><ArrowRight className="size-4" /></button>
                 </div>
@@ -130,16 +132,48 @@ export default function Home() {
 
               <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-[#4b6655]">
                 <span className="mr-1 font-medium">Explore:</span>
-                {discoveryLinks.map((link) => <button key={link} onClick={() => setLocation(`/listings?filter=${encodeURIComponent(link.toLowerCase())}`)} className="rounded-full border border-[#193d2b]/10 bg-[#f8f7f0]/65 px-3 py-1.5 transition hover:border-[#193d2b]/30 hover:bg-white">{link}</button>)}
+                {discoveryLinks.map((link) => <button key={link} onClick={() => setLocation(`/listings?filter=${encodeURIComponent(link.toLowerCase())}`)} className="rounded-full border border-[#193d2b]/10 bg-white/60 px-3 py-1.5 transition hover:border-[#193d2b]/30 hover:bg-white">{link}</button>)}
               </div>
             </div>
-            <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-full overflow-hidden lg:w-[62%]">
-              <div className="absolute inset-0 bg-[#dfe4d4]/65 lg:bg-gradient-to-r lg:from-[#dfe4d4] lg:via-[#dfe4d4]/45 lg:to-transparent" />
-              <img src="/manus-storage/rama-marketplace-hero_ca0a749b.jpg" alt="A curated collection representing fashion, vehicles, homes and technology" className="h-full w-full object-cover object-[66%_center] mix-blend-multiply opacity-90" />
-            </div>
-            <div className="absolute bottom-7 right-7 z-10 hidden items-center gap-3 rounded-2xl bg-[#fcfbf7]/90 p-3.5 shadow-lg backdrop-blur md:flex">
-              <div className="grid size-9 place-items-center rounded-xl bg-[#efdcd3] text-[#b85a3f]"><Heart className="size-4" /></div>
-              <p className="text-xs leading-4 text-[#355540]"><strong className="block font-semibold text-[#193d2b]">Curated for discovery</strong>Start with a feeling, not a filter.</p>
+
+            <div className="relative mx-auto w-full max-w-[520px]">
+              <div className="absolute -left-8 top-12 size-36 rounded-full bg-[#c5cfad]/70 blur-3xl" />
+              <div className="relative rounded-[2rem] bg-[#193d2b] p-5 shadow-[0_28px_70px_-32px_rgba(25,61,43,0.65)] sm:p-7">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#c7d0a6]">A little inspiration</p>
+                    <p className="mt-1 text-sm font-medium text-[#f8f7f0]">Start with what you love.</p>
+                  </div>
+                  <span className="grid size-10 place-items-center rounded-2xl bg-white/10 text-[#d9e3c6]"><Sparkles className="size-5" /></span>
+                </div>
+
+                <div className="mt-5 grid grid-cols-[1.1fr_0.9fr] gap-3">
+                  <button onClick={() => setLocation("/listings?category=Clothing")} className="group relative flex min-h-[210px] flex-col justify-between rounded-[1.5rem] bg-[#f2e8d8] p-4 text-left transition hover:-translate-y-1 sm:p-5">
+                    <span className="grid size-11 place-items-center rounded-2xl bg-white/75 text-[#193d2b]"><Shirt className="size-5" /></span>
+                    <span>
+                      <span className="block font-['Playfair_Display'] text-2xl tracking-[-0.04em] text-[#193d2b]">Wear it well.</span>
+                      <span className="mt-1 block text-xs leading-5 text-[#5f7566]">Clothing & everyday essentials</span>
+                    </span>
+                    <ArrowUpRight className="absolute right-9 top-[8.5rem] size-4 text-[#b85a3f] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </button>
+                  <div className="grid gap-3">
+                    <button onClick={() => setLocation("/listings?category=Homes")} className="group flex min-h-[98px] flex-col justify-between rounded-[1.5rem] bg-[#d5dfd2] p-4 text-left transition hover:-translate-y-1">
+                      <House className="size-5 text-[#193d2b]" />
+                      <span className="flex w-full items-center justify-between text-sm font-semibold text-[#193d2b]">Find a home <ArrowUpRight className="size-4 text-[#b85a3f] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+                    </button>
+                    <button onClick={() => setLocation("/listings?category=Cars")} className="group flex min-h-[98px] flex-col justify-between rounded-[1.5rem] bg-[#e9d9ce] p-4 text-left transition hover:-translate-y-1">
+                      <CarFront className="size-5 text-[#193d2b]" />
+                      <span className="flex w-full items-center justify-between text-sm font-semibold text-[#193d2b]">Find your drive <ArrowUpRight className="size-4 text-[#b85a3f] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#c7d0a6] text-[#193d2b]"><Heart className="size-4" /></span>
+                  <p className="text-xs leading-5 text-[#d4dfd3]"><strong className="block font-semibold text-[#f8f7f0]">Curated for discovery</strong>Start with a feeling, not a filter.</p>
+                  <ArrowRight className="ml-auto size-4 shrink-0 text-[#c7d0a6]" />
+                </div>
+              </div>
             </div>
           </div>
         </section>

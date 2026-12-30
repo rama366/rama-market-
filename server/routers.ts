@@ -7,7 +7,7 @@ import { GeocodingResult, makeRequest } from "./_core/map";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import * as db from "./db";
-import { storagePut } from "./storage";
+import { storageGetSignedUrl, storagePut } from "./storage";
 
 const categorySchema = z.enum(["clothing", "cars", "homes", "electronics", "services"]);
 const profileInput = z.object({
@@ -27,6 +27,13 @@ const listingInput = z.object({
   currency: z.string().trim().length(3).default("USD"),
   location: z.string().trim().max(160).optional(),
   imageUrls: z.array(z.string().max(2000).refine((url) => url.startsWith("/manus-storage/"), "Listing images must use project storage.")).max(6).optional(),
+});
+const listingDraftSchema = z.object({
+  title: z.string().trim().min(3).max(180),
+  description: z.string().trim().min(20).max(5000),
+  category: categorySchema,
+  priceCents: z.number().int().positive().max(999999999).nullable(),
+  location: z.string().trim().max(160).nullable(),
 });
 const nearbyInput = z.object({
   latitudeE6: z.number().int().min(-90_000_000).max(90_000_000),
@@ -58,6 +65,18 @@ function parseImageDataUrl(dataUrl: string) {
   const validSignature = (mimeType === "image/jpeg" && image[0] === 0xff && image[1] === 0xd8) || (mimeType === "image/png" && image.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) || (mimeType === "image/webp" && image.subarray(0, 4).toString() === "RIFF" && image.subarray(8, 12).toString() === "WEBP");
   if (!validSignature) throw new TRPCError({ code: "BAD_REQUEST", message: "The uploaded file does not match its image format." });
   return { image, mimeType, extension: mimeType === "image/jpeg" ? "jpg" : mimeType === "image/png" ? "png" : "webp" };
+}
+
+function parseJsonObject(text: string) {
+  const normalized = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  try {
+    return JSON.parse(normalized) as unknown;
+  } catch {
+    const start = normalized.indexOf("{");
+    const end = normalized.lastIndexOf("}");
+    if (start < 0 || end <= start) throw new Error("The AI returned an incomplete listing draft.");
+    return JSON.parse(normalized.slice(start, end + 1)) as unknown;
+  }
 }
 
 async function buyerProfile(userId: number) {
@@ -126,6 +145,53 @@ export const appRouter = router({
       await sellerProfile(ctx.user.id);
       const { image, mimeType, extension } = parseImageDataUrl(input.dataUrl);
       return storagePut(`listing-images/${ctx.user.id}/${crypto.randomUUID()}.${extension}`, image, mimeType);
+    }),
+    analyzeListingImage: protectedProcedure.input(z.object({ imageUrl: z.string().trim().max(2000).startsWith("/manus-storage/listing-images/") })).mutation(async ({ ctx, input }) => {
+      await sellerProfile(ctx.user.id);
+      const ownedImagePath = new RegExp(`^/manus-storage/listing-images/${ctx.user.id}/[A-Za-z0-9._-]+$`);
+      if (!ownedImagePath.test(input.imageUrl)) throw new TRPCError({ code: "FORBIDDEN", message: "You can only analyze images from your own seller uploads." });
+
+      try {
+        const signedUrl = await storageGetSignedUrl(input.imageUrl.replace(/^\/manus-storage\//, ""));
+        const response = await invokeLLM({
+          model: "gpt-5-mini",
+          messages: [
+            { role: "system", content: "You help a seller draft a marketplace listing from one product photo. Return only the requested JSON shape. Never invent a brand, price, location, condition, measurements, or availability. If a field is not visible or inferable, use null for price/location and use careful generic language in the description. The seller will review every suggestion before saving." },
+            { role: "user", content: [
+              { type: "text", text: "Suggest a concise title, a useful 20-to-5000 character description, one category from clothing, cars, homes, electronics, or services, an optional price in cents, and an optional location." },
+              { type: "image_url", image_url: { url: signedUrl, detail: "auto" } },
+            ] },
+          ],
+          responseFormat: {
+            type: "json_schema",
+            json_schema: {
+              name: "crafted_men_listing_draft",
+              strict: true,
+              schema: {
+                type: "object",
+                additionalProperties: false,
+                properties: {
+                  title: { type: "string" },
+                  description: { type: "string" },
+                  category: { type: "string", enum: ["clothing", "cars", "homes", "electronics", "services"] },
+                  priceCents: { anyOf: [{ type: "integer" }, { type: "null" }] },
+                  location: { anyOf: [{ type: "string" }, { type: "null" }] },
+                },
+                required: ["title", "description", "category", "priceCents", "location"],
+              },
+            },
+          },
+          maxTokens: 700,
+        });
+        const content = response.choices[0]?.message?.content;
+        const text = typeof content === "string" ? content : "";
+        const parsed = listingDraftSchema.safeParse(parseJsonObject(text));
+        if (!parsed.success) throw new Error("The AI returned an incomplete listing draft.");
+        return parsed.data;
+      } catch (error) {
+        console.warn("[Marketplace] Listing image analysis failed", error instanceof Error ? error.message : "unknown error");
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "We could not draft this listing from the photo. You can still complete the fields manually." });
+      }
     }),
     enquire: protectedProcedure.input(z.object({ listingId: z.number().int().positive(), message: z.string().trim().min(5).max(1500) })).mutation(async ({ ctx, input }) => {
       const listing = await db.getPublishedListing(input.listingId);

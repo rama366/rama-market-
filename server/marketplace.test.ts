@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { CRAFTED_MEN_PROMPTS } from "../client/src/lib/assistant";
 import { getFallbackMarkerPosition } from "../client/src/lib/nearby";
+import { listingSharePayload, listingShareUrl } from "../client/src/lib/share";
+import { sortAndFilterWishlistItems } from "../client/src/lib/wishlist";
 
 vi.mock("./db", () => ({
   addWishlistItem: vi.fn(),
@@ -24,12 +27,14 @@ vi.mock("./db", () => ({
   upsertUser: vi.fn(),
 }));
 
-vi.mock("./storage", () => ({ storagePut: vi.fn() }));
+vi.mock("./storage", () => ({ storageGetSignedUrl: vi.fn(), storagePut: vi.fn() }));
+vi.mock("./_core/llm", () => ({ invokeLLM: vi.fn() }));
 
 import * as db from "./db";
 import { appRouter } from "./routers";
 import type { TrpcContext } from "./_core/context";
-import { storagePut } from "./storage";
+import { storageGetSignedUrl, storagePut } from "./storage";
+import { invokeLLM } from "./_core/llm";
 
 function context(): TrpcContext {
   return {
@@ -130,6 +135,26 @@ describe("marketplace procedures", () => {
     expect(db.createListing).toHaveBeenCalledWith(expect.objectContaining({ imageUrls }));
   });
 
+  it("returns a reviewed structured draft from an owned listing image", async () => {
+    vi.mocked(db.getMarketplaceProfile).mockResolvedValue({ id: 9, userId: 21, accountType: "seller" } as never);
+    vi.mocked(storageGetSignedUrl).mockResolvedValue("https://storage.example/cover.jpg");
+    vi.mocked(invokeLLM).mockResolvedValue({ choices: [{ message: { content: `\`\`\`json\n${JSON.stringify({ title: "Natural canvas tote", description: "A practical natural canvas tote with sturdy handles and a simple everyday silhouette.", category: "clothing", priceCents: null, location: null })}\n\`\`\`` } }] } as never);
+    const caller = appRouter.createCaller(context());
+
+    await expect(caller.marketplace.analyzeListingImage({ imageUrl: "/manus-storage/listing-images/21/cover.jpg" })).resolves.toMatchObject({ title: "Natural canvas tote", category: "clothing" });
+    expect(storageGetSignedUrl).toHaveBeenCalledWith("listing-images/21/cover.jpg");
+    expect(invokeLLM).toHaveBeenCalledOnce();
+  });
+
+  it("rejects a seller image path belonging to another user before spending an AI call", async () => {
+    vi.mocked(db.getMarketplaceProfile).mockResolvedValue({ id: 9, userId: 21, accountType: "seller" } as never);
+    const caller = appRouter.createCaller(context());
+
+    await expect(caller.marketplace.analyzeListingImage({ imageUrl: "/manus-storage/listing-images/99/cover.jpg" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.marketplace.analyzeListingImage({ imageUrl: "/manus-storage/listing-images/21/../99/cover.jpg" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(invokeLLM).not.toHaveBeenCalled();
+  });
+
   it("keeps fallback nearby-map seller marker positions within visible boundaries", () => {
     expect(getFallbackMarkerPosition({ lat: 40.7128, lng: -74.006 }, 40_712_800, -74_006_000)).toEqual({ left: "50%", top: "50%" });
     expect(getFallbackMarkerPosition({ lat: 40.7128, lng: -74.006 }, 50_000_000, -90_000_000)).toEqual({ left: "8%", top: "10%" });
@@ -163,5 +188,20 @@ describe("marketplace procedures", () => {
     await expect(caller.marketplace.notifications()).resolves.toEqual([]);
     await expect(caller.marketplace.markNotificationsRead()).resolves.toEqual({ success: true });
     expect(db.markBuyerNotificationsRead).toHaveBeenCalledWith(21);
+  });
+
+  it("keeps sharing payloads private and sorts wishlist items without mutating the source", () => {
+    const items = [
+      { listing: { id: 1, priceCents: 4500, createdAt: "2026-01-01T00:00:00.000Z" } },
+      { listing: { id: 2, priceCents: 1200, createdAt: "2026-02-01T00:00:00.000Z" } },
+      { listing: { id: 3, priceCents: null, createdAt: "2026-03-01T00:00:00.000Z" } },
+    ];
+    const organized = sortAndFilterWishlistItems(items, { sort: "price-low", maxPriceCents: null });
+
+    expect(organized.map(({ listing }) => listing.id)).toEqual([2, 1, 3]);
+    expect(items.map(({ listing }) => listing.id)).toEqual([1, 2, 3]);
+    expect(listingShareUrl(42, "https://crafted.example")).toBe("https://crafted.example/listings/42");
+    expect(listingSharePayload("Field jacket", "https://crafted.example/listings/42")).toEqual({ title: "Field jacket", text: "Field jacket on Crafted Men", url: "https://crafted.example/listings/42" });
+    expect(CRAFTED_MEN_PROMPTS.length).toBeGreaterThanOrEqual(3);
   });
 });

@@ -1,0 +1,10 @@
+{
+  "routes": [
+    { "path": "/", "title": "Crafted Men" },
+    { "path": "/listings", "title": "Browse listings" },
+    { "path": "/listings/:id", "title": "Listing detail" },
+    { "path": "/onboarding", "title": "Choose your journey" },
+    { "path": "/account", "title": "Your marketplace" },
+    { "path": "/alerts", "title": "Saved listing alerts" }
+  ]
+}

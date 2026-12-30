@@ -31,8 +31,9 @@
 - [x] Validate mobile layouts for seller profile editing, listing management controls, and buyer saved-listing alerts.
 - [x] Verify the seller profile editor, listing editor, and buyer alerts states through focused implementation checks.
 
-- [ ] Create and validate a reusable Crafted Men marketplace skill with skill-creator.
-- [ ] Add social sharing buttons to product listing pages.
-- [ ] Add suggested prompt chips to the AI shopping assistant.
-- [ ] Add price sorting and filtering controls to the buyer wishlist page.
-- [ ] Add regression coverage, visual validation, and a final checkpoint for this feature batch.
+- [x] Create and validate a reusable Crafted Men marketplace skill with skill-creator.
+- [x] Add social sharing buttons to product listing pages with native-share and clipboard feedback.
+- [x] Add suggested prompt chips to the AI shopping assistant.
+- [x] Add price sorting and filtering controls to the buyer wishlist page.
+- [x] Add seller-authenticated AI image analysis that fills an editable listing draft.
+- [x] Add the managed route manifest, architecture and requirements records, regression coverage, and final visual validation for this feature batch.
