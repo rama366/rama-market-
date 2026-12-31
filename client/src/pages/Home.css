@@ -71,6 +71,24 @@
   background: #63482d;
 }
 
+.classic-home .home-hero-photo img,
+.classic-home .home-category-image img,
+.classic-home .home-service-image img {
+  display: block;
+}
+
+.classic-home .home-category-image {
+  height: 176px;
+  overflow: hidden;
+  background: #e8e1d4;
+}
+
+.classic-home .home-service-image {
+  height: 176px;
+  overflow: hidden;
+  background: #e8e1d4;
+}
+
 .classic-home .home-button-primary {
   background: linear-gradient(110deg, #443224, #33251d);
 }
@@ -117,5 +135,15 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .classic-home .home-category-image {
+    height: 132px;
+  }
+
+  .classic-home .home-service-image {
+    height: 150px;
   }
 }

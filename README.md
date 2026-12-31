@@ -31,6 +31,17 @@ Crafted Men is a full-stack workwear and uniforms marketplace connecting teams w
 - **AI and integrations:** Manus built-in LLM, map/geocoding proxy, and storage services.
 - **Testing:** Vitest and TypeScript strict checking.
 
+## Homepage photography
+
+The homepage uses bundled Unsplash photography as editorial imagery; photos illustrate workwear and care services and do not represent actual marketplace listings.
+
+- `worksite-team.jpg` — Marianna Krzakiewicz ([Unsplash image](https://images.unsplash.com/photo-1681812508281-7589b75b2e46))
+- `workwear-team.jpg` — Cemrecan Yurtman ([Unsplash image](https://images.unsplash.com/photo-1735494032948-14ef288fc9d3))
+- `uniform-details.jpg` — EqualStock ([Unsplash image](https://images.unsplash.com/photo-1741176505800-caaa3a52631a))
+- `garment-care.jpg` — Oli Woodman ([Unsplash image](https://images.unsplash.com/photo-1604335398980-ededcadcc37d))
+- `work-boots.jpg` — Mohamed Elawady ([Unsplash image](https://images.unsplash.com/photo-1613325267798-05214c4d65f1))
+- `garment-repair.jpg` — J Williams ([Unsplash image](https://images.unsplash.com/photo-1560796952-f1c9b838544c))
+
 ## Requirements
 
 - Node.js 20 or newer.

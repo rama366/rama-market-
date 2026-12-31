@@ -28,18 +28,18 @@ import { useLocation } from "wouter";
 import "./Home.css";
 
 const categories = [
-  { name: "Uniforms", category: "clothing", hint: "Teamwear, made to work", icon: Shirt, tone: "bg-[#eee8dd]" },
-  { name: "Workwear", category: "workwear", hint: "Hard-wearing layers for every shift", icon: HardHat, tone: "bg-[#dce8e1]" },
-  { name: "Safety & PPE", category: "safety", hint: "Protection for the job at hand", icon: ShieldCheck, tone: "bg-[#e8e4ef]" },
-  { name: "Work footwear", category: "footwear", hint: "Comfort and grip through the day", icon: Footprints, tone: "bg-[#e1e9ed]" },
-  { name: "Linen & facility", category: "linen", hint: "Textiles and workplace essentials", icon: Layers, tone: "bg-[#e9e0d0]" },
-  { name: "Services & care", category: "services", hint: "Rental, laundering and repairs", icon: Wrench, tone: "bg-[#f0e3db]" },
+  { name: "Uniforms", category: "clothing", hint: "Teamwear, made to work", icon: Shirt, tone: "bg-[#eee8dd]", image: "uniform-details.jpg", alt: "Garment workers sewing uniforms in a production workshop" },
+  { name: "Workwear", category: "workwear", hint: "Hard-wearing layers for every shift", icon: HardHat, tone: "bg-[#dce8e1]", image: "worksite-team.jpg", alt: "Worker wearing high-visibility workwear on site" },
+  { name: "Safety & PPE", category: "safety", hint: "Protection for the job at hand", icon: ShieldCheck, tone: "bg-[#e8e4ef]", image: "workwear-team.jpg", alt: "Worker wearing a hard hat and protective workwear" },
+  { name: "Work footwear", category: "footwear", hint: "Comfort and grip through the day", icon: Footprints, tone: "bg-[#e1e9ed]", image: "work-boots.jpg", alt: "Close-up of rugged work boots" },
+  { name: "Linen & facility", category: "linen", hint: "Textiles and workplace essentials", icon: Layers, tone: "bg-[#e9e0d0]", image: "garment-care.jpg", alt: "Commercial laundry equipment for workplace textiles" },
+  { name: "Services & care", category: "services", hint: "Rental, laundering and repairs", icon: Wrench, tone: "bg-[#f0e3db]", image: "garment-repair.jpg", alt: "Sewing machine stitching fabric for garment repair" },
 ] as const;
 
 const serviceOptions = [
-  { name: "Uniform rental", detail: "Flexible supply options from independent service providers.", query: "rental", icon: Truck },
-  { name: "Laundering", detail: "Find textile cleaning and ongoing garment-care offers.", query: "laundry", icon: WashingMachine },
-  { name: "Repairs & alterations", detail: "Keep team uniforms in service with repair and alteration support.", query: "repair", icon: Scissors },
+  { name: "Uniform rental", detail: "Flexible supply options from independent service providers.", query: "rental", icon: Truck, image: "uniform-details.jpg", alt: "Uniform production workshop" },
+  { name: "Laundering", detail: "Find textile cleaning and ongoing garment-care offers.", query: "laundry", icon: WashingMachine, image: "garment-care.jpg", alt: "Commercial laundry equipment" },
+  { name: "Repairs & alterations", detail: "Keep team uniforms in service with repair and alteration support.", query: "repair", icon: Scissors, image: "garment-repair.jpg", alt: "Sewing machine for clothing repairs" },
 ] as const;
 
 export default function Home() {
@@ -168,43 +168,19 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[520px]">
-              <div className="absolute -left-8 top-12 size-36 rounded-full bg-[#c5cfad]/70 blur-3xl" />
-              <div className="relative rounded-[2rem] bg-[#193d2b] p-5 shadow-[0_28px_70px_-32px_rgba(25,61,43,0.65)] sm:p-7">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#c7d0a6]">Built for the working day</p>
-                    <p className="mt-1 text-sm font-medium text-[#f8f7f0]">Equip people. Keep them ready.</p>
-                  </div>
-                  <span className="grid size-10 place-items-center rounded-2xl bg-white/10 text-[#d9e3c6]"><Sparkles className="size-5" /></span>
+            <div className="home-hero-photo relative mx-auto aspect-[1.05/1] w-full max-w-[620px] overflow-hidden rounded-[2rem] shadow-[0_28px_70px_-32px_rgba(25,61,43,0.55)] sm:aspect-[1.15/1] sm:rounded-[2.5rem]">
+              <img src="/images/worksite-team.jpg" alt="Worker in high-visibility workwear and a hard hat on site" fetchPriority="high" className="absolute inset-0 size-full object-cover object-[center_35%]" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#211b15]/85 via-[#211b15]/10 to-[#211b15]/5" />
+              <div className="absolute left-5 right-5 top-5 flex items-center justify-between gap-3 sm:left-7 sm:right-7 sm:top-7">
+                <span className="rounded-full border border-white/30 bg-[#211b15]/25 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-white backdrop-blur-md">Built for the working day</span>
+                <span className="grid size-10 place-items-center rounded-2xl border border-white/30 bg-[#211b15]/25 text-white backdrop-blur-md"><HardHat className="size-5" /></span>
+              </div>
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-7 sm:left-7 sm:right-7">
+                <div>
+                  <p className="text-xs font-medium text-white/80">Equip people. Keep them ready.</p>
+                  <p className="mt-1 font-['Playfair_Display'] text-3xl tracking-[-0.04em] text-white sm:text-4xl">Made for every shift.</p>
                 </div>
-
-                <div className="mt-5 grid grid-cols-[1.1fr_0.9fr] gap-3">
-                  <button onClick={() => setLocation("/listings?category=clothing")} className="group relative flex min-h-[210px] flex-col justify-between rounded-[1.5rem] bg-[#f2e8d8] p-4 text-left transition hover:-translate-y-1 sm:p-5">
-                    <span className="grid size-11 place-items-center rounded-2xl bg-white/75 text-[#193d2b]"><Shirt className="size-5" /></span>
-                    <span>
-                      <span className="block font-['Playfair_Display'] text-2xl tracking-[-0.04em] text-[#193d2b]">Uniforms that work.</span>
-                      <span className="mt-1 block text-xs leading-5 text-[#5f7566]">Discover teamwear from marketplace sellers</span>
-                    </span>
-                    <ArrowUpRight className="absolute right-9 top-[8.5rem] size-4 text-[#b85a3f] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </button>
-                  <div className="grid gap-3">
-                    <button onClick={() => setLocation("/listings?category=safety")} className="group flex min-h-[98px] flex-col justify-between rounded-[1.5rem] bg-[#d5dfd2] p-4 text-left transition hover:-translate-y-1">
-                      <ShieldCheck className="size-5 text-[#193d2b]" />
-                      <span className="flex w-full items-center justify-between text-sm font-semibold text-[#193d2b]">Safety &amp; PPE <ArrowUpRight className="size-4 text-[#b85a3f] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
-                    </button>
-                    <button onClick={() => setLocation("/listings?category=services")} className="group flex min-h-[98px] flex-col justify-between rounded-[1.5rem] bg-[#e9d9ce] p-4 text-left transition hover:-translate-y-1">
-                      <Wrench className="size-5 text-[#193d2b]" />
-                      <span className="flex w-full items-center justify-between text-sm font-semibold text-[#193d2b]">Care services <ArrowUpRight className="size-4 text-[#b85a3f] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#c7d0a6] text-[#193d2b]"><Heart className="size-4" /></span>
-                  <p className="text-xs leading-5 text-[#d4dfd3]"><strong className="block font-semibold text-[#f8f7f0]">One marketplace, many specialists</strong>Find products and services for the whole workday.</p>
-                  <ArrowRight className="ml-auto size-4 shrink-0 text-[#c7d0a6]" />
-                </div>
+                <button onClick={() => setLocation("/listings?category=workwear")} className="grid size-11 shrink-0 place-items-center rounded-full bg-[#f8f7f0] text-[#3d2b23] transition hover:scale-105" aria-label="Explore workwear"><ArrowUpRight className="size-5" /></button>
               </div>
             </div>
           </div>
@@ -219,10 +195,13 @@ export default function Home() {
             <button onClick={() => setLocation("/listings")} className="group flex items-center gap-1 text-sm font-semibold text-[#193d2b]">All categories <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></button>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map(({ name, category, hint, icon: Icon, tone }) => (
-              <button key={category} onClick={() => setLocation(`/listings?category=${category}`)} className="group rounded-[1.4rem] border border-[#193d2b]/8 bg-[#fcfbf7] p-4 text-left transition duration-200 hover:-translate-y-1 hover:border-[#193d2b]/20 hover:shadow-[0_20px_35px_-28px_rgba(25,61,43,0.8)]">
-                <div className={`mb-9 grid size-11 place-items-center rounded-2xl ${tone} text-[#193d2b]`}><Icon className="size-5" /></div>
-                <div className="flex items-end justify-between gap-3"><div><h3 className="font-semibold text-[#193d2b]">{name}</h3><p className="mt-1 text-xs leading-4 text-[#5f7566]">{hint}</p></div><ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#193d2b]/50 transition group-hover:text-[#b85a3f]" /></div>
+            {categories.map(({ name, category, hint, icon: Icon, tone, image, alt }) => (
+              <button key={category} onClick={() => setLocation(`/listings?category=${category}`)} className="group overflow-hidden rounded-[1.4rem] border border-[#193d2b]/8 bg-[#fcfbf7] text-left transition duration-200 hover:-translate-y-1 hover:border-[#193d2b]/20 hover:shadow-[0_20px_35px_-28px_rgba(25,61,43,0.8)]">
+                <div className="home-category-image relative">
+                  <img src={`/images/${image}`} alt={alt} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                  <span className={`absolute bottom-3 left-3 grid size-10 place-items-center rounded-2xl ${tone} text-[#3d2b23] shadow-sm`}><Icon className="size-5" /></span>
+                </div>
+                <div className="flex items-end justify-between gap-3 p-4"><div><h3 className="font-semibold text-[#193d2b]">{name}</h3><p className="mt-1 text-xs leading-4 text-[#5f7566]">{hint}</p></div><ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#193d2b]/50 transition group-hover:text-[#b85a3f]" /></div>
               </button>
             ))}
           </div>
@@ -238,12 +217,15 @@ export default function Home() {
             <button onClick={() => setLocation("/listings?category=services")} className="group flex items-center gap-1 text-sm font-semibold text-[#193d2b]">Browse services <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></button>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
-            {serviceOptions.map(({ name, detail, query, icon: Icon }) => (
-              <button key={name} onClick={() => setLocation(`/listings?category=services&q=${encodeURIComponent(query)}`)} className="group flex min-h-48 flex-col items-start rounded-[1.5rem] border border-[#193d2b]/8 bg-[#fcfbf7] p-6 text-left transition hover:-translate-y-1 hover:border-[#193d2b]/20 hover:shadow-[0_20px_35px_-28px_rgba(25,61,43,0.8)]">
-                <span className="grid size-11 place-items-center rounded-2xl bg-[#eee8dd] text-[#193d2b]"><Icon className="size-5" /></span>
-                <span className="mt-5 font-['Playfair_Display'] text-2xl text-[#193d2b]">{name}</span>
-                <span className="mt-2 text-sm leading-6 text-[#5f7566]">{detail}</span>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#9d5945]">Explore seller offers <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" /></span>
+            {serviceOptions.map(({ name, detail, query, icon: Icon, image, alt }) => (
+              <button key={name} onClick={() => setLocation(`/listings?category=services&q=${encodeURIComponent(query)}`)} className="group overflow-hidden rounded-[1.5rem] border border-[#193d2b]/8 bg-[#fcfbf7] text-left transition hover:-translate-y-1 hover:border-[#193d2b]/20 hover:shadow-[0_20px_35px_-28px_rgba(25,61,43,0.8)]">
+                <div className="home-service-image"><img src={`/images/${image}`} alt={alt} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-[1.04]" /></div>
+                <div className="p-6">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-[#eee8dd] text-[#193d2b]"><Icon className="size-5" /></span>
+                  <span className="mt-5 block font-['Playfair_Display'] text-2xl text-[#193d2b]">{name}</span>
+                  <span className="mt-2 block text-sm leading-6 text-[#5f7566]">{detail}</span>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#9d5945]">Explore seller offers <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" /></span>
+                </div>
               </button>
             ))}
           </div>

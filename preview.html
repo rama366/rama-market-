@@ -410,17 +410,26 @@
 
       .find-card.primary {
         position: relative;
-        background: #f2e8d8;
+        color: white;
+        background:
+          linear-gradient(0deg, rgb(28 24 19 / 82%), rgb(28 24 19 / 5%) 75%),
+          url("client/public/images/worksite-team.jpg") center 35% / cover;
       }
 
       .find-card.home {
         min-height: 101px;
-        background: #d5dfd2;
+        color: white;
+        background:
+          linear-gradient(0deg, rgb(28 24 19 / 75%), rgb(28 24 19 / 12%)),
+          url("client/public/images/workwear-team.jpg") center 42% / cover;
       }
 
       .find-card.drive {
         min-height: 101px;
-        background: #e9d9ce;
+        color: white;
+        background:
+          linear-gradient(0deg, rgb(28 24 19 / 75%), rgb(28 24 19 / 12%)),
+          url("client/public/images/garment-care.jpg") center / cover;
       }
 
       .find-stack {
@@ -440,7 +449,8 @@
 
       .find-card.home .find-icon,
       .find-card.drive .find-icon {
-        background: transparent;
+        color: white;
+        background: rgb(28 24 19 / 35%);
       }
 
       .find-name {
@@ -448,12 +458,13 @@
         font-family: Georgia, "Times New Roman", serif;
         font-size: 23px;
         letter-spacing: -0.05em;
+        text-shadow: 0 1px 12px rgb(0 0 0 / 35%);
       }
 
       .find-hint {
         display: block;
         margin-top: 5px;
-        color: #5f7566;
+        color: rgb(255 255 255 / 88%);
         font-size: 10px;
       }
 
@@ -465,6 +476,7 @@
         gap: 8px;
         font-size: 12px;
         font-weight: 650;
+        text-shadow: 0 1px 8px rgb(0 0 0 / 45%);
       }
 
       .curated-note {
@@ -1308,7 +1320,7 @@
       }
 
       .category {
-        min-height: 174px;
+        min-height: 276px;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -1337,6 +1349,28 @@
         display: grid;
         place-items: center;
         border-radius: 16px;
+      }
+
+      .category-photo {
+        width: calc(100% + 34px);
+        height: 132px;
+        display: block;
+        margin: -17px -17px 0;
+        overflow: hidden;
+        border-radius: 21px 21px 0 0;
+        background: #e8e1d4;
+      }
+
+      .category-photo img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        transition: transform 500ms ease;
+      }
+
+      .category:hover .category-photo img {
+        transform: scale(1.04);
       }
 
       .category-copy {
@@ -1824,9 +1858,16 @@
         }
 
         .category {
-          min-height: 153px;
+          min-height: 250px;
           padding: 14px;
           border-radius: 18px;
+        }
+
+        .category-photo {
+          width: calc(100% + 28px);
+          height: 112px;
+          margin: -14px -14px 0;
+          border-radius: 17px 17px 0 0;
         }
 
         .seller {
@@ -2032,26 +2073,32 @@
 
         <div class="categories">
           <button class="category" data-category="clothing">
+            <span class="category-photo"><img src="client/public/images/uniform-details.jpg" alt="Garment workers sewing uniforms in a production workshop" loading="lazy"></span>
             <span class="category-icon icon" style="background:#eee8dd"><svg viewBox="0 0 24 24"><path d="m16 4 4 2-2 4v10H6V10L4 6l4-2 2 3h4l2-3Z"></path></svg></span>
             <span class="category-copy"><span><span class="category-title">Uniforms</span><span class="category-hint">Teamwear, made to work</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
           <button class="category" data-category="workwear">
+            <span class="category-photo"><img src="client/public/images/worksite-team.jpg" alt="Worker in high-visibility workwear on site" loading="lazy"></span>
             <span class="category-icon icon" style="background:#dce8e1"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0M5 11h14v8H5z"></path><path d="M9 15h6"></path></svg></span>
             <span class="category-copy"><span><span class="category-title">Workwear</span><span class="category-hint">Hard-wearing layers for every shift</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
           <button class="category" data-category="safety">
+            <span class="category-photo"><img src="client/public/images/workwear-team.jpg" alt="Worker wearing a hard hat and protective workwear" loading="lazy"></span>
             <span class="category-icon icon" style="background:#e8e4ef"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
             <span class="category-copy"><span><span class="category-title">Safety &amp; PPE</span><span class="category-hint">Protection for the job at hand</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
           <button class="category" data-category="footwear">
+            <span class="category-photo"><img src="client/public/images/work-boots.jpg" alt="Rugged work boots" loading="lazy"></span>
             <span class="category-icon icon" style="background:#e1e9ed"><svg viewBox="0 0 24 24"><path d="M5 5v6a4 4 0 0 0 4 4h3l4 4h3a2 2 0 0 0 2-2v-2l-6-2-4-4V5"></path></svg></span>
             <span class="category-copy"><span><span class="category-title">Work footwear</span><span class="category-hint">Comfort and grip through the day</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
           <button class="category" data-category="linen">
+            <span class="category-photo"><img src="client/public/images/garment-care.jpg" alt="Commercial laundry equipment for workplace textiles" loading="lazy"></span>
             <span class="category-icon icon" style="background:#e9e0d0"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"></path></svg></span>
             <span class="category-copy"><span><span class="category-title">Linen &amp; facility</span><span class="category-hint">Textiles and workplace essentials</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
           <button class="category" data-category="services">
+            <span class="category-photo"><img src="client/public/images/garment-repair.jpg" alt="Sewing machine stitching fabric for garment repair" loading="lazy"></span>
             <span class="category-icon icon" style="background:#f0e3db"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6l-5.8 5.8a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.6-5.6L15 11l-2-2 1.7-2.7Z"></path></svg></span>
             <span class="category-copy"><span><span class="category-title">Services &amp; care</span><span class="category-hint">Rental, laundering and repairs</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
@@ -2108,14 +2155,17 @@
         </div>
         <div class="categories">
           <button class="category service-card" data-category="services" data-query="rental">
+            <span class="category-photo"><img src="client/public/images/uniform-details.jpg" alt="Uniform production workshop" loading="lazy"></span>
             <span class="category-icon icon" style="background:#eee8dd"><svg viewBox="0 0 24 24"><path d="M3 7h13v11H3zM16 11h3l3 3v4h-6z"></path><circle cx="7.5" cy="19" r="1.5"></circle><circle cx="18.5" cy="19" r="1.5"></circle></svg></span>
             <span class="category-copy"><span><span class="category-title">Uniform rental</span><span class="category-hint">Flexible offers from independent providers</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
           <button class="category service-card" data-category="services" data-query="laundry">
+            <span class="category-photo"><img src="client/public/images/garment-care.jpg" alt="Commercial laundry equipment" loading="lazy"></span>
             <span class="category-icon icon" style="background:#dce8e1"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><circle cx="12" cy="13" r="5"></circle><circle cx="8" cy="7" r=".5"></circle><circle cx="11" cy="7" r=".5"></circle></svg></span>
             <span class="category-copy"><span><span class="category-title">Laundering</span><span class="category-hint">Cleaning and ongoing garment care</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
           <button class="category service-card" data-category="services" data-query="repair">
+            <span class="category-photo"><img src="client/public/images/garment-repair.jpg" alt="Sewing machine for garment repairs" loading="lazy"></span>
             <span class="category-icon icon" style="background:#e9e0d0"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6l-5.8 5.8a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.6-5.6L15 11l-2-2 1.7-2.7Z"></path></svg></span>
             <span class="category-copy"><span><span class="category-title">Repairs &amp; alterations</span><span class="category-hint">Keep team uniforms in service</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
