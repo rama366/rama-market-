@@ -145,13 +145,12 @@ export function ClothingRail({ items }: { items: ClothingItem[] }) {
         <div className="clothes-rail-heading">
           <div>
             <p className="clothes-rail-kicker">
-              <Sparkles aria-hidden="true" size={14} /> A more personal way to
-              browse
+              <Sparkles aria-hidden="true" size={14} /> Uniforms &amp; workwear
             </p>
-            <h2 id="clothes-rail-title">Choose a piece that feels like you.</h2>
+            <h2 id="clothes-rail-title">Choose a piece that works for the job.</h2>
             <p className="clothes-rail-description">
-              Browse real pieces from Crafted Men sellers. Choose the size and
-              color you prefer; the seller will confirm availability.
+              Browse uniforms and workwear from Crafted Men sellers. Choose the
+              size and color you prefer; the seller will confirm availability.
             </p>
           </div>
           <span className="clothes-piece-count">
@@ -216,7 +215,7 @@ export function ClothingRail({ items }: { items: ClothingItem[] }) {
             role="dialog"
           >
             <button
-              aria-label="Close clothing details"
+              aria-label="Close uniform details"
               autoFocus
               className="clothes-detail-close"
               onClick={closeItem}
@@ -349,7 +348,7 @@ export function ClothingRail({ items }: { items: ClothingItem[] }) {
               {items.length > 1 && (
                 <div className="clothes-pager">
                   <button
-                    aria-label="Previous clothing piece"
+                    aria-label="Previous uniform or workwear piece"
                     onClick={() => showAdjacentItem(-1)}
                     type="button"
                   >
@@ -360,7 +359,7 @@ export function ClothingRail({ items }: { items: ClothingItem[] }) {
                     {String(items.length).padStart(2, "0")}
                   </span>
                   <button
-                    aria-label="Next clothing piece"
+                    aria-label="Next uniform or workwear piece"
                     onClick={() => showAdjacentItem(1)}
                     type="button"
                   >

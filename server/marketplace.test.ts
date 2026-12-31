@@ -91,6 +91,17 @@ describe("marketplace procedures", () => {
     expect(db.createListing).toHaveBeenCalledWith(expect.objectContaining({ sellerProfileId: 9, category: "perfumes", title: "Amber and cedar eau de parfum" }));
   });
 
+  it("accepts workwear products and seller-published care services", async () => {
+    vi.mocked(db.getMarketplaceProfile).mockResolvedValue({ id: 9, userId: 21, accountType: "seller" } as never);
+    vi.mocked(db.createListing).mockResolvedValueOnce(45 as never).mockResolvedValueOnce(46 as never);
+    const caller = appRouter.createCaller(context());
+
+    await expect(caller.marketplace.createListing({ title: "Hi-vis site jacket", description: "A durable high-visibility work jacket with reinforced seams, a warm lining, and reflective panels for site teams.", category: "workwear", currency: "USD" })).resolves.toEqual({ id: 45 });
+    await expect(caller.marketplace.createListing({ title: "Uniform laundry service", description: "Scheduled collection and laundering for staff uniforms, with return delivery arranged directly with the service provider.", category: "services", currency: "USD" })).resolves.toEqual({ id: 46 });
+    expect(db.createListing).toHaveBeenNthCalledWith(1, expect.objectContaining({ sellerProfileId: 9, category: "workwear", title: "Hi-vis site jacket" }));
+    expect(db.createListing).toHaveBeenNthCalledWith(2, expect.objectContaining({ sellerProfileId: 9, category: "services", title: "Uniform laundry service" }));
+  });
+
   it("does not allow a buyer profile to publish a seller listing", async () => {
     vi.mocked(db.getMarketplaceProfile).mockResolvedValue({ id: 9, userId: 21, accountType: "buyer" } as never);
     const caller = appRouter.createCaller(context());

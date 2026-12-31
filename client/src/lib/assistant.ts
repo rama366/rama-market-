@@ -1,6 +1,6 @@
 export const CRAFTED_MEN_PROMPTS = [
-  "Help me find a home near me",
+  "Help me find uniforms or workwear",
+  "Where can I find laundering or repair services?",
   "Show me how to start selling",
-  "What does Crafted+ include?",
-  "How do I share a listing?",
+  "How do I contact a seller?",
 ] as const;

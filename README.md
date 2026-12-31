@@ -1,13 +1,14 @@
 # Crafted Men
 
-Crafted Men is a full-stack marketplace for discovering products and services, connecting registered buyers with registered sellers, and getting help from an AI shopping guide. The experience is designed around thoughtful discovery: broad search, category browsing, nearby seller discovery, wishlists, seller tools, and a premium-interest path called Crafted+.
+Crafted Men is a full-stack workwear and uniforms marketplace connecting teams with independent sellers of uniforms, workwear, safety gear, footwear, workplace textiles, and garment-care services. Buyers can search and compare published offers, discover nearby sellers, save listings, and contact sellers directly; sellers manage their own products and services.
 
 ## What is included
 
 - Public marketplace home page and universal listing search.
-- Categories for clothing, perfumes, cars, homes, electronics, and services.
-- Interactive clothing rail with seller photos, image browsing, wishlist actions, and size/color preferences that sellers confirm through the existing enquiry flow.
-- Classic fragrance discovery with an original animated glass-bottle illustration, scent-note styling, and seller listings from the shared marketplace directory.
+- Categories for uniforms, workwear, safety and PPE, work footwear, linen and facility supplies, and services.
+- Interactive uniform and workwear rail with seller photos, image browsing, wishlist actions, and size/color preferences that sellers confirm through the existing enquiry flow.
+- Service discovery for seller-published rental, laundering, repair, and alteration offers.
+- Existing non-workwear category values remain in the database and API for old listing records, but are not offered to new sellers.
 - Buyer and seller onboarding backed by Manus OAuth.
 - Seller profiles with editable business details, city, phone, bio, and geocoded coordinates.
 - Seller listing creation, editing, archiving, publishing, and multi-photo uploads.
@@ -52,7 +53,7 @@ Open the local preview at `http://localhost:3000` unless the development server 
 
 ## Quick visual preview
 
-Open `preview.html` in a browser to see the refreshed responsive homepage, animated perfume campaign, and clothing rail without installing the project dependencies. Search, category, and account controls in this static preview show illustrative feedback; use the full application to access marketplace data, authentication, and seller tools.
+Open `preview.html` in a browser to see a responsive workwear marketplace homepage and interactive uniform rail without installing the project dependencies. Search, category, and account controls in this static preview show illustrative feedback; use the full application to access marketplace data, authentication, and seller tools.
 
 ## Environment configuration
 
@@ -164,7 +165,7 @@ Framework files under `server/_core/` are platform plumbing. Extend them only wh
 
 ### AI guide
 
-The Crafted Men Guide is available from the floating assistant button. Prompt chips provide quick starting points such as finding a category, learning how to sell, or understanding Crafted+. AI responses are informational and must not invent availability, pricing, seller contact details, or payment capabilities.
+The Crafted Men Guide is available from the floating assistant button. Prompt chips provide quick starting points such as finding uniforms or workwear, discovering care services, learning how to sell, and contacting sellers. AI responses are informational and must not invent availability, pricing, certifications, seller contact details, or payment capabilities.
 
 ## Authentication and authorization
 

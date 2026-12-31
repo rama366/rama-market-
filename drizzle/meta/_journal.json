@@ -43,6 +43,13 @@
       "when": 1791417600000,
       "tag": "0005_add_perfumes_category",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1798701471769,
+      "tag": "0006_material_warbound",
+      "breakpoints": true
     }
   ]
 }

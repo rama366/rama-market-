@@ -1,6 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { COOKIE_NAME } from "../shared/const";
+import { LISTING_CATEGORIES, MARKETPLACE_CATEGORIES } from "../shared/marketplace";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { invokeLLM } from "./_core/llm";
 import { GeocodingResult, makeRequest } from "./_core/map";
@@ -9,7 +10,8 @@ import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import * as db from "./db";
 import { storageGetSignedUrl, storagePut } from "./storage";
 
-const categorySchema = z.enum(["clothing", "cars", "homes", "electronics", "services", "perfumes"]);
+const categorySchema = z.enum(LISTING_CATEGORIES);
+const currentCategorySchema = z.enum(MARKETPLACE_CATEGORIES);
 const profileInput = z.object({
   accountType: z.enum(["buyer", "seller"]),
   displayName: z.string().trim().min(2).max(120),
@@ -31,7 +33,7 @@ const listingInput = z.object({
 const listingDraftSchema = z.object({
   title: z.string().trim().min(3).max(180),
   description: z.string().trim().min(20).max(5000),
-  category: categorySchema,
+  category: currentCategorySchema,
   priceCents: z.number().int().positive().max(999999999).nullable(),
   location: z.string().trim().max(160).nullable(),
 });
@@ -158,7 +160,7 @@ export const appRouter = router({
           messages: [
             { role: "system", content: "You help a seller draft a marketplace listing from one product photo. Return only the requested JSON shape. Never invent a brand, price, location, condition, measurements, or availability. If a field is not visible or inferable, use null for price/location and use careful generic language in the description. The seller will review every suggestion before saving." },
             { role: "user", content: [
-              { type: "text", text: "Suggest a concise title, a useful 20-to-5000 character description, one category from clothing, cars, homes, electronics, services, or perfumes, an optional price in cents, and an optional location." },
+              { type: "text", text: "Suggest a concise title, a useful 20-to-5000 character description, one workwear marketplace category (uniforms/clothing, workwear, safety and PPE, work footwear, linen and facility, or services and care), an optional price in cents, and an optional location. Never infer certifications or protective ratings that are not visible." },
               { type: "image_url", image_url: { url: signedUrl, detail: "auto" } },
             ] },
           ],
@@ -173,7 +175,7 @@ export const appRouter = router({
                 properties: {
                   title: { type: "string" },
                   description: { type: "string" },
-                  category: { type: "string", enum: ["clothing", "cars", "homes", "electronics", "services", "perfumes"] },
+                  category: { type: "string", enum: MARKETPLACE_CATEGORIES },
                   priceCents: { anyOf: [{ type: "integer" }, { type: "null" }] },
                   location: { anyOf: [{ type: "string" }, { type: "null" }] },
                 },
@@ -235,12 +237,12 @@ export const appRouter = router({
       const response = await invokeLLM({
         model: "gpt-5-mini",
         messages: [
-          { role: "system", content: "You are Crafted Men Guide, a concise, warm marketplace assistant. Help people navigate product and service categories, suggest simple search terms, explain how to buy or sell safely on Crafted Men, and point sellers to create an account. Do not invent listings, availability, prices, policies, payment capability, or contact details. Use short, useful answers in plain language." },
+          { role: "system", content: "You are Crafted Men Guide, a concise, warm workwear marketplace assistant. Help teams discover uniforms, workwear, safety and PPE, work footwear, linen and facility products, and seller-published rental, laundering, repair, and alteration services. Help sellers publish relevant offers and explain how buyers can contact sellers. Do not invent listings, availability, prices, certifications, policies, payment capability, or contact details. Use short, useful answers in plain language." },
           { role: "user", content: input.message },
         ],
       });
       const content = response.choices[0]?.message?.content;
-      return { message: typeof content === "string" ? content : "I can help you explore Crafted Men or prepare to sell. What are you looking for?" };
+      return { message: typeof content === "string" ? content : "I can help you explore workwear and uniform offers or prepare to sell. What does your team need?" };
     }),
   }),
 });
