@@ -50,6 +50,13 @@
       "when": 1798701471769,
       "tag": "0006_material_warbound",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1798708506149,
+      "tag": "0007_add_fashion_category",
+      "breakpoints": true
     }
   ]
 }

@@ -89,6 +89,18 @@
   background: #e8e1d4;
 }
 
+.classic-home .home-fashion-image {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgb(167 131 79 / 20%), transparent 55%),
+    linear-gradient(145deg, #eee8dd, #ddd4c6);
+}
+
+.classic-home .home-fashion-image img {
+  display: block;
+}
+
 .classic-home .home-button-primary {
   background: linear-gradient(110deg, #443224, #33251d);
 }
@@ -130,7 +142,10 @@
 @media (prefers-reduced-motion: reduce) {
   .classic-home [data-reveal],
   .classic-home .home-hero h1,
-  .classic-home .home-hero form {
+  .classic-home .home-hero form,
+  .classic-home .home-category-image img,
+  .classic-home .home-service-image img,
+  .classic-home .home-fashion-image img {
     animation: none;
     opacity: 1;
     transform: none;

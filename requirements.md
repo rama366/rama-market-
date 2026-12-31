@@ -6,7 +6,8 @@ Crafted Men is a full-stack marketplace that helps registered buyers discover pr
 
 ## Buyer journey
 
-- Browse a public directory across clothing, cars, homes, electronics, and services.
+- Browse a public directory across fashion, uniforms, workwear, safety gear, work footwear, workplace textiles, and garment-care services.
+- Browse fashion listings by garment type, including tops, shirts, trousers, shorts, shoes, caps, jewellery, underwear, jackets, and dresses.
 - Search by title, description, location, or category and optionally discover nearby sellers using the visitor's approximate browser location and a bounded distance filter.
 - Open a stable listing detail page with photos, seller identity, location, price, enquiry form, wishlist control, and social sharing.
 - Sign in, create a buyer profile, save listings, organize saved items by recency or price, and filter saved items by a maximum price.

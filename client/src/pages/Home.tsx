@@ -28,6 +28,7 @@ import { useLocation } from "wouter";
 import "./Home.css";
 
 const categories = [
+  { name: "Fashion", category: "fashion", hint: "Everyday style, all in one place", icon: Gem, tone: "bg-[#f0e3db]", image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&h=600&q=82", alt: "Fashion editorial featuring contemporary streetwear" },
   { name: "Uniforms", category: "clothing", hint: "Teamwear, made to work", icon: Shirt, tone: "bg-[#eee8dd]", image: "uniform-details.jpg", alt: "Garment workers sewing uniforms in a production workshop" },
   { name: "Workwear", category: "workwear", hint: "Hard-wearing layers for every shift", icon: HardHat, tone: "bg-[#dce8e1]", image: "worksite-team.jpg", alt: "Worker wearing high-visibility workwear on site" },
   { name: "Safety & PPE", category: "safety", hint: "Protection for the job at hand", icon: ShieldCheck, tone: "bg-[#e8e4ef]", image: "workwear-team.jpg", alt: "Worker wearing a hard hat and protective workwear" },
@@ -35,6 +36,21 @@ const categories = [
   { name: "Linen & facility", category: "linen", hint: "Textiles and workplace essentials", icon: Layers, tone: "bg-[#e9e0d0]", image: "garment-care.jpg", alt: "Commercial laundry equipment for workplace textiles" },
   { name: "Services & care", category: "services", hint: "Rental, laundering and repairs", icon: Wrench, tone: "bg-[#f0e3db]", image: "garment-repair.jpg", alt: "Sewing machine stitching fabric for garment repair" },
 ] as const;
+
+const fashionTypes = [
+  { name: "T-shirts & tops", query: "t-shirt", photo: "photo-1521572163474-6864f9cf17ab", alt: "Classic everyday T-shirt" },
+  { name: "Shirts", query: "shirt", photo: "photo-1598033129183-c4f50c736f10", alt: "Contemporary fashion shirt" },
+  { name: "Trousers", query: "trousers", photo: "photo-1594633312681-425c7b97ccd1", alt: "Tailored trousers" },
+  { name: "Shorts", query: "shorts", photo: "photo-1591195853828-11db59a44f6b", alt: "Casual shorts" },
+  { name: "Shoes", query: "shoes", photo: "photo-1542291026-7eec264c27ff", alt: "Statement athletic shoes" },
+  { name: "Caps & hats", query: "cap", photo: "photo-1588850561407-ed78c282e89b", alt: "Everyday cap" },
+  { name: "Jewelry & accessories", query: "jewel", photo: "photo-1611652022419-a9419f74343d", alt: "Fine jewelry and accessories" },
+  { name: "Underwear & boxers", query: "boxers", photo: "photo-1582967791107-33a2edfa0a2b", alt: "Comfortable everyday underwear" },
+  { name: "Jackets & coats", query: "jacket", photo: "photo-1551028719-00167b16eac5", alt: "Classic leather jacket" },
+  { name: "Dresses", query: "dress", photo: "photo-1595777457583-95e059d581b8", alt: "Elegant ready-to-wear dress" },
+] as const;
+
+const fashionImage = (photo: string) => `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=700&h=520&q=82`;
 
 const serviceOptions = [
   { name: "Uniform rental", detail: "Flexible supply options from independent service providers.", query: "rental", icon: Truck, image: "uniform-details.jpg", alt: "Uniform production workshop" },
@@ -94,7 +110,7 @@ export default function Home() {
   return (
     <div className="classic-home min-h-screen overflow-x-hidden font-['DM_Sans'] selection:bg-[#c8d0a8] selection:text-[#183426]">
       <div className="home-announcement border-b border-[#183426]/10 px-4 py-2.5 text-center text-[10px] font-medium tracking-[0.14em] text-[#f9f7f0] sm:text-xs">
-        WORKWEAR, UNIFORMS &amp; WORKPLACE CARE — ALL IN ONE MARKETPLACE
+        FASHION, WORKWEAR &amp; WORKPLACE CARE — ALL IN ONE MARKETPLACE
       </div>
 
       <header className="home-header sticky top-0 z-30 border-b border-[#193d2b]/8 backdrop-blur-xl">
@@ -107,6 +123,7 @@ export default function Home() {
 
           <nav aria-label="Main navigation" className="hidden items-center gap-5 text-sm font-medium text-[#31513f] xl:gap-8 lg:flex">
             <button onClick={() => document.getElementById("categories")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Categories</button>
+            <button onClick={() => document.getElementById("fashion")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Fashion</button>
             <button onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">Services</button>
             <button onClick={() => setLocation("/listings")} className="transition-colors hover:text-[#b85a3f]">Find listings</button>
             <button onClick={() => document.getElementById("buyers")?.scrollIntoView({ behavior: "smooth" })} className="transition-colors hover:text-[#b85a3f]">For teams</button>
@@ -125,6 +142,7 @@ export default function Home() {
             <div id="mobile-navigation" className="absolute left-5 right-5 top-[72px] rounded-[1.5rem] border border-[#193d2b]/10 bg-[#fcfbf7] p-4 shadow-xl sm:hidden">
               {[
                 ["Browse categories", () => document.getElementById("categories")?.scrollIntoView({ behavior: "smooth" })],
+                ["Shop fashion", () => document.getElementById("fashion")?.scrollIntoView({ behavior: "smooth" })],
                 ["Workwear services", () => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })],
                 ["Find listings", () => setLocation("/listings")],
                 ["For teams", () => document.getElementById("buyers")?.scrollIntoView({ behavior: "smooth" })],
@@ -150,7 +168,7 @@ export default function Home() {
                 Ready for work. <em className="font-normal text-[#b85a3f]">Ready for more.</em>
               </h1>
               <p className="mt-6 max-w-[510px] text-base leading-7 text-[#355540] sm:text-lg">
-                Discover uniforms, workwear, protective gear and trusted care services from independent sellers — all in one place.
+                Discover everyday fashion, workwear, protective gear and trusted care services from independent sellers — all in one place.
               </p>
 
               <form onSubmit={submitSearch} className="mt-8 max-w-[620px] rounded-[1.2rem] border border-[#193d2b]/8 bg-[#fcfbf7] p-2 shadow-[0_22px_60px_-30px_rgba(25,61,43,0.35)] sm:rounded-full sm:p-2.5">
@@ -164,7 +182,7 @@ export default function Home() {
 
               <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-[#4b6655]">
                 <span className="mr-1 font-medium">Popular:</span>
-                {[["Uniforms", "clothing"], ["Workwear", "workwear"], ["Safety & PPE", "safety"], ["Services", "services"]].map(([label, category]) => <button key={category} onClick={() => setLocation(`/listings?category=${category}`)} className="rounded-full border border-[#193d2b]/10 bg-white/60 px-3 py-1.5 transition hover:border-[#193d2b]/30 hover:bg-white">{label}</button>)}
+                {[["Fashion", "fashion"], ["Uniforms", "clothing"], ["Workwear", "workwear"], ["Safety & PPE", "safety"], ["Services", "services"]].map(([label, category]) => <button key={category} onClick={() => setLocation(`/listings?category=${category}`)} className="rounded-full border border-[#193d2b]/10 bg-white/60 px-3 py-1.5 transition hover:border-[#193d2b]/30 hover:bg-white">{label}</button>)}
               </div>
             </div>
 
@@ -190,7 +208,7 @@ export default function Home() {
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#b85a3f]">Built around your work</p>
-              <h2 className="mt-2 font-['Playfair_Display'] text-3xl tracking-[-0.04em] text-[#193d2b] sm:text-4xl">Everything teams need to show up ready.</h2>
+              <h2 className="mt-2 font-['Playfair_Display'] text-3xl tracking-[-0.04em] text-[#193d2b] sm:text-4xl">Find the right pieces for work and every day.</h2>
             </div>
             <button onClick={() => setLocation("/listings")} className="group flex items-center gap-1 text-sm font-semibold text-[#193d2b]">All categories <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></button>
           </div>
@@ -198,13 +216,33 @@ export default function Home() {
             {categories.map(({ name, category, hint, icon: Icon, tone, image, alt }) => (
               <button key={category} onClick={() => setLocation(`/listings?category=${category}`)} className="group overflow-hidden rounded-[1.4rem] border border-[#193d2b]/8 bg-[#fcfbf7] text-left transition duration-200 hover:-translate-y-1 hover:border-[#193d2b]/20 hover:shadow-[0_20px_35px_-28px_rgba(25,61,43,0.8)]">
                 <div className="home-category-image relative">
-                  <img src={`/images/${image}`} alt={alt} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                  <img src={image.startsWith("https://") ? image : `/images/${image}`} alt={alt} loading="lazy" onError={image.startsWith("https://") ? (event) => { event.currentTarget.style.display = "none"; } : undefined} className="size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
                   <span className={`absolute bottom-3 left-3 grid size-10 place-items-center rounded-2xl ${tone} text-[#3d2b23] shadow-sm`}><Icon className="size-5" /></span>
                 </div>
                 <div className="flex items-end justify-between gap-3 p-4"><div><h3 className="font-semibold text-[#193d2b]">{name}</h3><p className="mt-1 text-xs leading-4 text-[#5f7566]">{hint}</p></div><ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#193d2b]/50 transition group-hover:text-[#b85a3f]" /></div>
               </button>
             ))}
           </div>
+        </section>
+
+        <section id="fashion" data-reveal className="mx-auto max-w-[1440px] scroll-mt-6 px-5 py-10 md:px-10 lg:px-14">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#b85a3f]">Find your everyday style</p>
+              <h2 className="mt-2 font-['Playfair_Display'] text-3xl tracking-[-0.04em] text-[#193d2b] sm:text-4xl">Shop fashion by category.</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#5f7566]">Browse seller-listed clothing, shoes and accessories, from everyday basics to standout pieces.</p>
+            </div>
+            <button onClick={() => setLocation("/listings?category=fashion")} className="group flex items-center gap-1 text-sm font-semibold text-[#193d2b]">Explore all fashion <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></button>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {fashionTypes.map(({ name, query, photo, alt }) => (
+              <button key={name} onClick={() => setLocation(`/listings?category=fashion&q=${encodeURIComponent(query)}`)} className="home-fashion-card group overflow-hidden rounded-[1.35rem] border border-[#193d2b]/8 bg-[#fcfbf7] text-left transition duration-200 hover:-translate-y-1 hover:border-[#193d2b]/20 hover:shadow-[0_20px_35px_-28px_rgba(25,61,43,0.8)]">
+                <div className="home-fashion-image"><img src={fashionImage(photo)} alt={alt} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} className="size-full object-cover transition duration-500 group-hover:scale-[1.05]" /></div>
+                <span className="flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[#3d2b23] sm:p-4"><span>{name}</span><ArrowUpRight className="size-4 shrink-0 text-[#9d5945] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-[#7d796f]">Photos are editorial examples; listings and availability are provided by independent sellers.</p>
         </section>
 
         <section id="services" data-reveal className="mx-auto max-w-[1440px] scroll-mt-6 px-5 py-14 md:px-10 lg:px-14">

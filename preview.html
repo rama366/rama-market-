@@ -6,9 +6,10 @@
     <meta name="theme-color" content="#193d2b" />
     <meta
       name="description"
-      content="A preview of the Crafted Men workwear and uniform marketplace."
+      content="A preview of the Crafted Men fashion, workwear and workplace-care marketplace."
     />
-    <title>Crafted Men — Workwear, uniforms &amp; workplace care</title>
+    <title>Crafted Men — Fashion, workwear &amp; workplace care</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
     <style>
       :root {
         color-scheme: light;
@@ -565,6 +566,61 @@
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 13px;
+      }
+
+      .fashion-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .fashion-card {
+        min-width: 0;
+        overflow: hidden;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        color: var(--forest);
+        background: var(--card);
+        text-align: left;
+        transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease;
+      }
+
+      .fashion-card:hover {
+        transform: translateY(-3px);
+        border-color: rgb(25 61 43 / 20%);
+        box-shadow: 0 16px 35px -28px rgb(25 61 43 / 70%);
+      }
+
+      .fashion-photo {
+        aspect-ratio: 4 / 3;
+        display: block;
+        overflow: hidden;
+        background: linear-gradient(145deg, #eee8dd, #ddd4c6);
+      }
+
+      .fashion-photo img {
+        width: 100%;
+        display: block;
+        object-fit: cover;
+        height: 100%;
+        transition: transform 500ms ease;
+      }
+
+      .fashion-card:hover .fashion-photo img {
+        transform: scale(1.05);
+      }
+
+      .fashion-card > span:not(.fashion-photo) {
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 7px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.35;
       }
 
       .wardrobe {
@@ -1615,6 +1671,10 @@
         .categories {
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
+
+        .fashion-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
       }
 
       @media (max-width: 720px) {
@@ -1702,6 +1762,11 @@
         }
 
         .categories {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .fashion-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 10px;
         }
@@ -1963,7 +2028,7 @@
     </style>
   </head>
   <body>
-    <div class="announcement">WORKWEAR, UNIFORMS &amp; WORKPLACE CARE — ALL IN ONE MARKETPLACE</div>
+    <div class="announcement">FASHION, WORKWEAR &amp; WORKPLACE CARE — ALL IN ONE MARKETPLACE</div>
 
     <header class="header">
       <div class="nav">
@@ -1974,6 +2039,7 @@
         </a>
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#categories">Categories</a>
+          <a href="#fashion">Fashion</a>
           <a href="#services">Workwear services</a>
           <a href="#categories">Find listings</a>
           <a href="#buyers">For teams</a>
@@ -1990,6 +2056,7 @@
         </button>
         <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
           <a href="#categories">Browse categories</a>
+          <a href="#fashion">Shop fashion</a>
           <a href="#services">Workwear services</a>
           <a href="#categories">Find listings</a>
           <a href="#buyers">For teams</a>
@@ -2003,11 +2070,11 @@
         <div>
           <div class="eyebrow">
             <span class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"></path><path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1 1-2.5Z"></path></svg></span>
-            WORKWEAR, UNIFORMS &amp; WORKPLACE CARE — ALL IN ONE MARKETPLACE
+            FASHION, WORKWEAR &amp; WORKPLACE CARE — ALL IN ONE MARKETPLACE
           </div>
           <h1>Ready for work. <em>Ready for more.</em></h1>
           <p class="hero-description">
-            Discover uniforms, workwear, protective gear and trusted care services
+            Discover everyday fashion, workwear, protective gear and trusted care services
             from independent sellers — all in one place.
           </p>
           <form class="search" id="search-form">
@@ -2017,6 +2084,7 @@
           </form>
           <div class="explore">
             <span>Popular:</span>
+            <button class="chip" data-category="fashion">Fashion</button>
             <button class="chip" data-category="clothing">Uniforms</button>
             <button class="chip" data-category="workwear">Workwear</button>
             <button class="chip" data-category="safety">Safety &amp; PPE</button>
@@ -2066,12 +2134,17 @@
         <div class="section-heading">
           <div>
             <p class="section-kicker">Built around your work</p>
-            <h2>Everything teams need to show up ready.</h2>
+            <h2>Find the right pieces for work and every day.</h2>
           </div>
           <a class="all-link" href="#categories">All categories <span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></a>
         </div>
 
         <div class="categories">
+          <button class="category" data-category="fashion">
+            <span class="category-photo"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=900&amp;h=600&amp;q=82" alt="Fashion editorial featuring contemporary streetwear" loading="lazy" onerror="this.style.display='none'"></span>
+            <span class="category-icon icon" style="background:#f0e3db"><svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"></path></svg></span>
+            <span class="category-copy"><span><span class="category-title">Fashion</span><span class="category-hint">Everyday style, all in one place</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
+          </button>
           <button class="category" data-category="clothing">
             <span class="category-photo"><img src="client/public/images/uniform-details.jpg" alt="Garment workers sewing uniforms in a production workshop" loading="lazy"></span>
             <span class="category-icon icon" style="background:#eee8dd"><svg viewBox="0 0 24 24"><path d="m16 4 4 2-2 4v10H6V10L4 6l4-2 2 3h4l2-3Z"></path></svg></span>
@@ -2103,6 +2176,30 @@
             <span class="category-copy"><span><span class="category-title">Services &amp; care</span><span class="category-hint">Rental, laundering and repairs</span></span><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></span>
           </button>
         </div>
+      </section>
+
+      <section class="section" id="fashion" data-reveal>
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Find your everyday style</p>
+            <h2>Shop fashion by category.</h2>
+          </div>
+          <button class="all-link" type="button" data-category="fashion">Explore all fashion <span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></button>
+        </div>
+        <p class="hero-description">Browse clothing, shoes and accessories from independent fashion sellers, from everyday basics to standout pieces.</p>
+        <div class="fashion-grid">
+          <button class="fashion-card" data-category="fashion" data-query="t-shirt"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Classic everyday T-shirt" loading="lazy" onerror="this.style.display='none'"></span><span>T-shirts &amp; tops <b aria-hidden="true">↗</b></span></button>
+          <button class="fashion-card" data-category="fashion" data-query="shirt"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Contemporary fashion shirt" loading="lazy" onerror="this.style.display='none'"></span><span>Shirts <b aria-hidden="true">↗</b></span></button>
+          <button class="fashion-card" data-category="fashion" data-query="trousers"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Tailored trousers" loading="lazy" onerror="this.style.display='none'"></span><span>Trousers <b aria-hidden="true">↗</b></span></button>
+          <button class="fashion-card" data-category="fashion" data-query="shorts"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Casual shorts" loading="lazy" onerror="this.style.display='none'"></span><span>Shorts <b aria-hidden="true">↗</b></span></button>
+          <button class="fashion-card" data-category="fashion" data-query="shoes"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Statement athletic shoes" loading="lazy" onerror="this.style.display='none'"></span><span>Shoes <b aria-hidden="true">↗</b></span></button>
+          <button class="fashion-card" data-category="fashion" data-query="cap"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Everyday cap" loading="lazy" onerror="this.style.display='none'"></span><span>Caps &amp; hats <b aria-hidden="true">↗</b></span></button>
+          <button class="fashion-card" data-category="fashion" data-query="jewel"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Jewelry and accessories" loading="lazy" onerror="this.style.display='none'"></span><span>Jewelry &amp; accessories <b aria-hidden="true">↗</b></span></button>
+          <button class="fashion-card" data-category="fashion" data-query="boxers"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1582967791107-33a2edfa0a2b?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Comfortable everyday underwear" loading="lazy" onerror="this.style.display='none'"></span><span>Underwear &amp; boxers <b aria-hidden="true">↗</b></span></button>
+          <button class="fashion-card" data-category="fashion" data-query="jacket"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Classic leather jacket" loading="lazy" onerror="this.style.display='none'"></span><span>Jackets &amp; coats <b aria-hidden="true">↗</b></span></button>
+          <button class="fashion-card" data-category="fashion" data-query="dress"><span class="fashion-photo"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=82" alt="Elegant ready-to-wear dress" loading="lazy" onerror="this.style.display='none'"></span><span>Dresses <b aria-hidden="true">↗</b></span></button>
+        </div>
+        <p class="preview-label">Editorial photos illustrate product types; listings are supplied by independent sellers.</p>
       </section>
 
       <section class="wardrobe" id="wardrobe" data-reveal aria-labelledby="wardrobe-title">
@@ -2424,8 +2521,12 @@
         showToast(query ? `Your search for "${query}" is ready in the full marketplace.` : "Enter a product, place, or service to search.");
       });
 
-      document.querySelectorAll(".category, .find-card, .service-card").forEach((button) => {
+      document.querySelectorAll(".category, .fashion-card, .find-card, .service-card, .all-link[data-category='fashion']").forEach((button) => {
         button.addEventListener("click", () => {
+          if (button.dataset.category === "fashion") {
+            showToast(button.dataset.query ? `Explore ${button.textContent.trim()} fashion listings in the full marketplace.` : "Explore fashion listings in the full marketplace.");
+            return;
+          }
           if (button.dataset.category === "clothing" || button.dataset.category === "workwear") {
             document.querySelector("#wardrobe").scrollIntoView({ behavior: "smooth", block: "start" });
             showToast("Browse the uniform and workwear rail below.");

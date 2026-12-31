@@ -102,6 +102,15 @@ describe("marketplace procedures", () => {
     expect(db.createListing).toHaveBeenNthCalledWith(2, expect.objectContaining({ sellerProfileId: 9, category: "services", title: "Uniform laundry service" }));
   });
 
+  it("allows sellers to publish fashion listings", async () => {
+    vi.mocked(db.getMarketplaceProfile).mockResolvedValue({ id: 9, userId: 21, accountType: "seller" } as never);
+    vi.mocked(db.createListing).mockResolvedValue(47 as never);
+    const caller = appRouter.createCaller(context());
+
+    await expect(caller.marketplace.createListing({ title: "Everyday cotton T-shirt", description: "A soft cotton T-shirt with a comfortable regular fit for everyday wear.", category: "fashion", currency: "USD", priceCents: 2800, location: "Dar es Salaam" })).resolves.toEqual({ id: 47 });
+    expect(db.createListing).toHaveBeenCalledWith(expect.objectContaining({ sellerProfileId: 9, category: "fashion", title: "Everyday cotton T-shirt" }));
+  });
+
   it("does not allow a buyer profile to publish a seller listing", async () => {
     vi.mocked(db.getMarketplaceProfile).mockResolvedValue({ id: 9, userId: 21, accountType: "buyer" } as never);
     const caller = appRouter.createCaller(context());

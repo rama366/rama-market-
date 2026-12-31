@@ -160,7 +160,7 @@ export const appRouter = router({
           messages: [
             { role: "system", content: "You help a seller draft a marketplace listing from one product photo. Return only the requested JSON shape. Never invent a brand, price, location, condition, measurements, or availability. If a field is not visible or inferable, use null for price/location and use careful generic language in the description. The seller will review every suggestion before saving." },
             { role: "user", content: [
-              { type: "text", text: "Suggest a concise title, a useful 20-to-5000 character description, one workwear marketplace category (uniforms/clothing, workwear, safety and PPE, work footwear, linen and facility, or services and care), an optional price in cents, and an optional location. Never infer certifications or protective ratings that are not visible." },
+              { type: "text", text: "Suggest a concise title, a useful 20-to-5000 character description, one marketplace category (fashion, uniforms/clothing, workwear, safety and PPE, work footwear, linen and facility, or services and care), an optional price in cents, and an optional location. Use fashion for everyday clothing and accessories, and never infer certifications or protective ratings that are not visible." },
               { type: "image_url", image_url: { url: signedUrl, detail: "auto" } },
             ] },
           ],
@@ -237,7 +237,7 @@ export const appRouter = router({
       const response = await invokeLLM({
         model: "gpt-5-mini",
         messages: [
-          { role: "system", content: "You are Crafted Men Guide, a concise, warm workwear marketplace assistant. Help teams discover uniforms, workwear, safety and PPE, work footwear, linen and facility products, and seller-published rental, laundering, repair, and alteration services. Help sellers publish relevant offers and explain how buyers can contact sellers. Do not invent listings, availability, prices, certifications, policies, payment capability, or contact details. Use short, useful answers in plain language." },
+          { role: "system", content: "You are Crafted Men Guide, a concise, warm marketplace assistant. Help shoppers discover everyday fashion such as clothing, shoes, and accessories; help teams find uniforms, workwear, safety and PPE, work footwear, linen and facility products, and seller-published rental, laundering, repair, and alteration services. Help sellers publish relevant offers and explain how buyers can contact sellers. Do not invent listings, availability, prices, certifications, policies, payment capability, or contact details. Use short, useful answers in plain language." },
           { role: "user", content: input.message },
         ],
       });

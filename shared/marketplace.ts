@@ -1,4 +1,5 @@
 export const MARKETPLACE_CATEGORIES = [
+  "fashion",
   "clothing",
   "workwear",
   "safety",

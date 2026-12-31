@@ -6,7 +6,9 @@ describe("Crafted Men branding", () => {
   it("uses the configured Crafted Men application title in the public HTML document", () => {
     const document = readFileSync(resolve(process.cwd(), "client/index.html"), "utf8");
 
-    expect(document).toContain("<title>Crafted Men</title>");
+    expect(document).toContain(
+      "<title>Crafted Men | Fashion, workwear &amp; workplace care</title>",
+    );
   });
 
   it("presents Crafted+ without collecting payment details", () => {

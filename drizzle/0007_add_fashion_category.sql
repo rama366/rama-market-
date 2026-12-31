@@ -1,0 +1,1 @@
+ALTER TABLE `listings` MODIFY COLUMN `category` enum('fashion','clothing','workwear','safety','footwear','linen','services','cars','homes','electronics','perfumes') NOT NULL;

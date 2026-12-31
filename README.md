@@ -1,11 +1,12 @@
 # Crafted Men
 
-Crafted Men is a full-stack workwear and uniforms marketplace connecting teams with independent sellers of uniforms, workwear, safety gear, footwear, workplace textiles, and garment-care services. Buyers can search and compare published offers, discover nearby sellers, save listings, and contact sellers directly; sellers manage their own products and services.
+Crafted Men is a full-stack fashion, workwear and uniforms marketplace connecting shoppers and teams with independent sellers of clothing, footwear, accessories, uniforms, safety gear, workplace textiles and garment-care services. Buyers can search and compare published offers, discover nearby sellers, save listings, and contact sellers directly; sellers manage their own products and services.
 
 ## What is included
 
 - Public marketplace home page and universal listing search.
-- Categories for uniforms, workwear, safety and PPE, work footwear, linen and facility supplies, and services.
+- Categories for everyday fashion, uniforms, workwear, safety and PPE, work footwear, linen and facility supplies, and services.
+- Fashion browsing by T-shirts and tops, shirts, trousers, shorts, shoes, caps and hats, jewellery, underwear and boxers, jackets and coats, and dresses.
 - Interactive uniform and workwear rail with seller photos, image browsing, wishlist actions, and size/color preferences that sellers confirm through the existing enquiry flow.
 - Service discovery for seller-published rental, laundering, repair, and alteration offers.
 - Existing non-workwear category values remain in the database and API for old listing records, but are not offered to new sellers.
@@ -41,6 +42,8 @@ The homepage uses bundled Unsplash photography as editorial imagery; photos illu
 - `garment-care.jpg` — Oli Woodman ([Unsplash image](https://images.unsplash.com/photo-1604335398980-ededcadcc37d))
 - `work-boots.jpg` — Mohamed Elawady ([Unsplash image](https://images.unsplash.com/photo-1613325267798-05214c4d65f1))
 - `garment-repair.jpg` — J Williams ([Unsplash image](https://images.unsplash.com/photo-1560796952-f1c9b838544c))
+
+Fashion category cards use editorial Unsplash images from `images.unsplash.com` for [streetwear](https://images.unsplash.com/photo-1529139574466-a303027c1d8b), [T-shirts](https://images.unsplash.com/photo-1521572163474-6864f9cf17ab), [shirts](https://images.unsplash.com/photo-1598033129183-c4f50c736f10), [trousers](https://images.unsplash.com/photo-1594633312681-425c7b97ccd1), [shorts](https://images.unsplash.com/photo-1591195853828-11db59a44f6b), [shoes](https://images.unsplash.com/photo-1542291026-7eec264c27ff), [caps](https://images.unsplash.com/photo-1588850561407-ed78c282e89b), [jewelry](https://images.unsplash.com/photo-1611652022419-a9419f74343d), [underwear](https://images.unsplash.com/photo-1582967791107-33a2edfa0a2b), [jackets](https://images.unsplash.com/photo-1551028719-00167b16eac5), and [dresses](https://images.unsplash.com/photo-1595777457583-95e059d581b8). These editorial photos illustrate product types and do not represent actual marketplace listings; an internet connection is required to load them.
 
 ## Requirements
 

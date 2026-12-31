@@ -1,10 +1,11 @@
-import { Footprints, HardHat, Layers, Shirt, ShieldCheck, Wrench } from "lucide-react";
+import { Footprints, Gem, HardHat, Layers, Shirt, ShieldCheck, Wrench } from "lucide-react";
 import { LEGACY_LISTING_CATEGORIES, LISTING_CATEGORIES, MARKETPLACE_CATEGORIES, type ListingCategory, type MarketplaceCategory } from "../../../shared/marketplace";
 
 export { LEGACY_LISTING_CATEGORIES, LISTING_CATEGORIES, MARKETPLACE_CATEGORIES };
 export type { ListingCategory, MarketplaceCategory };
 
 export const categoryPresentation: Record<ListingCategory, { label: string; icon: typeof Shirt; tone: string }> = {
+  fashion: { label: "Fashion", icon: Gem, tone: "bg-[#f0e3db]" },
   clothing: { label: "Uniforms", icon: Shirt, tone: "bg-[#eee8dd]" },
   workwear: { label: "Workwear", icon: HardHat, tone: "bg-[#dce8e1]" },
   safety: { label: "Safety & PPE", icon: ShieldCheck, tone: "bg-[#e8e4ef]" },
