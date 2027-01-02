@@ -17,7 +17,7 @@ export function MarketplaceAssistant() {
   const send = (content: string) => {
     if (help.isPending) return;
     setMessages((current) => [...current, { role: "user", content }]);
-    return help.mutateAsync({ message: content });
+    help.mutate({ message: content });
   };
 
   return (
